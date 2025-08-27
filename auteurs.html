@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instructions aux Auteurs - Revue Médicale de l'Uélé</title>
+    <link rel="icon" type="img/x-icon" href="images/apple-touch-icon.png">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+           /* Licence créative */
+           .licensee-box {
+    background-color: #eef5e1;
+    border: 1px solid #aaa;
+    padding: 5px 10px;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    display: flex; /* Aligne logo + texte sur la même ligne */
+    align-items: center; /* Centre verticalement */
+    max-width: 1500px !important;
+    width: 95%;
+    margin-left: 19px;
+    gap: 10px; /* Espace entre logo et texte */
+    flex-wrap: nowrap; /* Évite que le texte passe en dessous */
+}
+
+.licensee-box a {
+    color: #000;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.licensee-box a:hover {
+    text-decoration: underline;
+}
+
+.licensee-logo {
+    width: 88px;
+    height: 31px;
+}
+        .instructions-section {
+            padding: var(--space-lg) 0;
+        }
+        
+        .instructions-card {
+            background-color: var(--white);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm);
+            overflow: hidden;
+            margin-bottom: var(--space-xl);
+        }
+        
+        .instructions-header {
+            background-color: var(--primary-light);
+            padding: var(--space-md);
+            border-bottom: 3px solid var(--primary);
+        }
+        
+        .instructions-header h2 {
+            margin: 0;
+            color: var(--primary-dark);
+            font-size: 1.5rem;
+        }
+        
+        .instructions-body {
+            padding: var(--space-lg);
+        }
+        
+        .instructions-body h3 {
+            color: var(--primary-dark);
+            border-bottom: 1px solid var(--gray-200);
+            padding-bottom: var(--space-xs);
+            margin-top: var(--space-lg);
+            margin-bottom: var(--space-md);
+        }
+        
+        .instructions-body h3:first-child {
+            margin-top: 0;
+        }
+        
+        .instructions-body p {
+            margin-bottom: var(--space-md);
+            line-height: 1.7;
+        }
+        
+        .instructions-body ul, .instructions-body ol {
+            margin-bottom: var(--space-md);
+            padding-left: var(--space-xl);
+        }
+        
+        .instructions-body ul li, .instructions-body ol li {
+            margin-bottom: var(--space-sm);
+            line-height: 1.7;
+        }
+        
+        .instructions-body ul {
+            list-style-type: disc;
+        }
+        
+        .instructions-body ol {
+            list-style-type: decimal;
+        }
+        
+        .instructions-body a {
+            color: var(--primary);
+            font-weight: 500;
+        }
+        
+        .instructions-body a:hover {
+            text-decoration: underline;
+        }
+        
+        .template-card {
+            background-color: var(--gray-100);
+            border: 1px solid var(--gray-200);
+            border-radius: var(--radius-sm);
+            padding: var(--space-md);
+            margin-bottom: var(--space-md);
+            display: flex;
+            align-items: center;
+            transition: background-color var(--transition-fast);
+        }
+        
+        .template-card:hover {
+            background-color: var(--primary-light);
+        }
+        
+        .template-icon {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-right: var(--space-md);
+        }
+        
+        .template-info h4 {
+            margin: 0 0 var(--space-xs);
+            color: var(--gray-800);
+        }
+        
+        .template-info p {
+            margin: 0 0 var(--space-sm);
+            font-size: 0.9rem;
+            color: var(--gray-700);
+        }
+        
+        .template-links a {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-xs);
+            font-size: 0.85rem;
+            margin-right: var(--space-md);
+        }
+        
+        .note-box {
+            background-color: var(--primary-light);
+            border-left: 4px solid var(--primary);
+            padding: var(--space-md);
+            margin: var(--space-lg) 0;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+        
+        .note-box h4 {
+            margin-top: 0;
+            color: var(--primary-dark);
+        }
+        
+        .note-box p:last-child {
+            margin-bottom: 0;
+        }
+        
+        @media (max-width: 768px) {
+            .instructions-body {
+                padding: var(--space-md);
+            }
+            
+            .template-card {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .template-icon {
+                margin-right: 0;
+                margin-bottom: var(--space-sm);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Banner -->
+    <div class="top-banner">
+        <div class="container">
+            <div class="top-banner-content">
+                <div class="banner-dots"></div>
+                <div class="advertise">Advertise with the RMU</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Search Bar -->
+    <div class="search-bar">
+        <div class="container">
+            <form id="search-form">
+                <input type="text" placeholder="Rechercher..." name="search">
+                <button type="submit">Go</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Logo and Auth -->
+    <div class="site-header">
+        <div class="container">
+            <div class="logo-container">
+                <img src="images/logo-RMU.png" alt="Revue Médicale de l'Uélé Logo">
+                <div class="site-title">
+                    <h1></h1>
+                </div>
+            </div>
+            <div class="auth-links">
+                <a href="login.html" class="auth-link"><i class="fas fa-sign-in-alt"></i> CONNEXION</a>
+                <a href="register.html" class="auth-link"><i class="fas fa-user-plus"></i> S'INSCRIRE</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Navigation -->
+    <nav class="main-nav">
+        <div class="container">
+            <!-- Social Share Bar -->
+            <div class="social-share-bar">
+                <a href="#" class="share-btn twitter"><i class="fab fa-x-twitter"></i></a>
+                <a href="#" class="share-btn facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="share-btn whatsapp"><i class="fab fa-whatsapp"></i></a>
+                <a href="#" class="share-btn linkedin"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#" class="share-btn email"><i class="fas fa-envelope"></i></a>
+            </div>
+            <button class="mobile-menu-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul class="nav-menu">
+                <li><a href="index.html"><i class="fas fa-home"></i> Accueil</a></li>
+                <li class="has-submenu">
+                    <a href="comite-editorial.html"><i class="fas fa-users"></i> Comité éditorial <i class="fas fa-chevron-down"></i></a>
+                    <ul class="submenu">
+                        <li><a href="comite-editorial.html#redacteur-chef">Rédacteur en chef</a></li>
+                        <li><a href="comite-editorial.html#comite-redaction">Comité de rédaction</a></li>
+                        <li><a href="comite-editorial.html#comite-scientifique">Comité scientifique</a></li>
+                    </ul>
+                </li>
+                <li class="has-submenu">
+                    <a href="publications.html"><i class="fas fa-book-open"></i> Publications <i class="fas fa-chevron-down"></i></a>
+                    <ul class="submenu">
+                        <li><a href="volumes.html">Volumes</a></li>
+                        <li><a href="publications.html">Publications</a></li>
+                    </ul>
+                </li>
+                <li class="has-submenu active">
+                    <a href="auteurs.html"><i class="fas fa-pen-fancy"></i> Auteurs <i class="fas fa-chevron-down"></i></a>
+                    <ul class="submenu">
+                        <li><a href="auteurs.html#instructions">Instructions aux auteurs</a></li>
+                        <li><a href="auteurs.html#modeles">Modèles d'article</a></li>
+                        <li><a href="auteurs.html#ethique">Éthique de publication</a></li>
+                        <li><a href="author-guidelines.html">Author guidelines</a></li>
+                        <li><a href="soumission.html">Soumettre un article</a></li>
+                    </ul>
+                </li>
+                <li class="has-submenu">
+                    <a href="evaluateurs.html"><i class="fas fa-clipboard-check"></i> Évaluateurs <i class="fas fa-chevron-down"></i></a>
+                    <ul class="submenu">
+                        <li><a href="evaluateurs.html">Aux évaluateurs</a></li>
+                        <li><a href="reviewer-guidelines.html">Reviewer Guidelines</a></li>
+                        
+                    </ul>
+                </li>
+                <li><a href="soumission.html"><i class="fas fa-upload"></i> Soumission</a></li>
+                <li><a href="contacts.html"><i class="fas fa-envelope"></i> Contacts</a></li>
+                <li class="has-submenu">
+                    <a href="search-results.html"><i class="fas fa-search"></i> </a>
+                    <ul class="submenu">
+                        
+                        <div class="search-bar">
+                            <div class="container">
+                                <form id="search-form">
+                                    <input type="text" placeholder="Rechercher..." name="search">
+                                    <button type="submit">Go</button>
+                                </form>
+                            </div>
+                        </div>
+                        
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Title -->
+    <div class="page-title">
+        <div class="container">
+            <h1>Instructions aux Auteurs</h1>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <div class="content-wrapper">
+                <!-- Main Column -->
+                <div class="main-column">
+                    <!-- Instructions Section -->
+                    <section id="instructions" class="instructions-section">
+                        <div class="instructions-card">
+                            <div class="instructions-header">
+                                <h2>Instructions générales</h2>
+                            </div>
+                            <div class="instructions-body">
+                                <p>La Revue Médicale de l'Uélé (RMU) accepte des manuscrits originaux en français et en anglais dans tous les domaines de la médecine, de la santé publique et des sciences biomédicales. Notre revue publie des articles originaux, des revues systématiques, des méta-analyses, des cas cliniques et des commentaires.</p>
+                                
+                                <div class="note-box">
+                                    <h4>Note importante</h4>
+                                    <p>Tous les articles soumis à la RMU font l'objet d'une évaluation par les pairs en double aveugle. Les auteurs doivent s'assurer que leur manuscrit est conforme aux instructions ci-dessous avant la soumission.</p>
+                                </div>
+                                
+                                <h3>Types d'articles</h3>
+                                <p>La RMU publie les types d'articles suivants :</p>
+                                <ul>
+                                    <li><strong>Articles de recherche originaux</strong> : Maximum 4000 mots, 30 références, 6 figures/tableaux.</li>
+                                    <li><strong>Revues systématiques et méta-analyses</strong> : Maximum 5000 mots, 60 références, 6 figures/tableaux.</li>
+                                    <li><strong>Rapports de cas</strong> : Maximum 2500 mots, 15 références, 4 figures/tableaux.</li>
+                                    <li><strong>Éditoriaux et commentaires</strong> : Maximum 1500 mots, 10 références, 1 figure/tableau.</li>
+                                    <li><strong>Correspondance</strong> : Maximum 800 mots, 5 références, 1 figure/tableau.</li>
+                                </ul>
+                                
+                                <h3>Préparation du manuscrit</h3>
+                                <p>Tous les manuscrits doivent être formatés comme suit :</p>
+                                <ul>
+                                    <li>Format de fichier : Microsoft Word (.doc, .docx)</li>
+                                    <li>Police : Times New Roman, taille 12</li>
+                                    <li>Interligne : Double</li>
+                                    <li>Marges : 2,5 cm sur tous les côtés</li>
+                                    <li>Pages numérotées</li>
+                                    <li>Lignes numérotées (continu à travers tout le document)</li>
+                                </ul>
+                                
+                                <h3>Structure du manuscrit</h3>
+                                <ol>
+                                    <li><strong>Page de titre</strong> : Titre de l'article, noms complets des auteurs, affiliations, coordonnées de l'auteur correspondant.</li>
+                                    <li><strong>Résumé structuré</strong> : Maximum 400 mots, comprenant les sections Introduction, Méthodes, Résultats, Conclusion.</li>
+                                    <li><strong>Mots-clés</strong> : 3 à 6 mots-clés selon MeSH (Medical Subject Headings).</li>
+                                    <li><strong>Introduction</strong> : Contexte et objectifs de l'étude.</li>
+                                    <li><strong>Méthodes</strong> : Conception de l'étude, population, collecte des données, analyses.</li>
+                                    <li><strong>Résultats</strong> : Principaux résultats avec tables et figures.</li>
+                                    <li><strong>Discussion</strong> : Interprétation des résultats, comparaison avec la littérature, forces et limites.</li>
+                                    <li><strong>Conclusion</strong> : Implications et recommandations.</li>
+                                    <li><strong>Références</strong> : Style Vancouver.</li>
+                                    <li><strong>Tableaux et figures</strong> : Chaque tableau/figure sur une page séparée avec légende.</li>
+                                </ol>
+                                
+                                <h3>Éthique de la recherche</h3>
+                                <p>Tous les articles de recherche impliquant des sujets humains ou animaux doivent mentionner l'approbation éthique obtenue. Pour les essais cliniques, le numéro d'enregistrement doit être indiqué.</p>
+                                
+                                <h3>Références</h3>
+                                <p>Les références doivent être numérotées par ordre d'apparition dans le texte et présentées selon le style Vancouver :</p>
+                                <ol>
+                                    <li>Article de revue : Nom des auteurs (jusqu'à 6, au-delà "et al"). Titre de l'article. Abréviation du journal Année;Volume(Numéro):Pages.</li>
+                                    <li>Livre : Nom des auteurs. Titre du livre. Édition. Ville: Éditeur; Année.</li>
+                                    <li>Chapitre de livre : Nom des auteurs du chapitre. Titre du chapitre. In: Noms des éditeurs, editors. Titre du livre. Ville: Éditeur; Année. p. Pages.</li>
+                                    <li>Site internet : Nom de l'auteur/organisation. Titre de la page [Internet]. Ville: Éditeur; Année [date de consultation]. Disponible sur: URL</li>
+                                </ol>
+                                
+                                <h3>Illustrations et tableaux</h3>
+                                <p>Les figures doivent être fournies en format TIFF ou JPEG avec une résolution minimale de 300 dpi. Les tableaux doivent être créés avec la fonction tableau de Word. Chaque figure ou tableau doit être accompagné d'une légende explicative.</p>
+                                
+                                <h3>Processus de soumission</h3>
+                                <p>Les manuscrits doivent être soumis par voie électronique via notre système de soumission en ligne. L'auteur correspondant doit créer un compte et suivre les instructions pour télécharger tous les fichiers nécessaires.</p>
+                                
+                                <h3>Processus d'évaluation</h3>
+                                <p>Après soumission, le manuscrit fait l'objet d'une évaluation préliminaire par l'équipe éditoriale. S'il correspond aux critères de la revue, il est envoyé à au moins deux évaluateurs experts pour une évaluation en double aveugle. Le délai moyen de la première décision est de 4 à 6 semaines.</p>
+                            </div>
+                        </div>
+                    </section>
+                    
+                    <!-- Templates Section -->
+                    <section id="modeles" class="instructions-section">
+                        <div class="instructions-card">
+                            <div class="instructions-header">
+                                <h2>Modèles d'articles</h2>
+                            </div>
+                            <div class="instructions-body">
+                                <p>Pour faciliter la préparation de votre manuscrit, nous vous proposons des modèles à télécharger. Ces modèles vous aideront à structurer correctement votre article selon les normes de la RMU.</p>
+                                
+                                <div class="template-card">
+                                    <div class="template-icon">
+                                        <i class="fas fa-file-alt"></i>
+                                    </div>
+                                    <div class="template-info">
+                                        <h4>Modèle d'article original</h4>
+                                        <p>Utilisez ce modèle pour les articles de recherche originaux. Il inclut toutes les sections nécessaires et les instructions de formatage.</p>
+                                        <div class="template-links">
+                                            <a href="templates/article-original.docx"><i class="fas fa-download"></i> Word (.docx)</a>
+                                            <a href="templates/article-original.pdf"><i class="fas fa-file-pdf"></i> PDF</a>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="template-card">
+                                    <div class="template-icon">
+                                        <i class="fas fa-file-alt"></i>
+                                    </div>
+                                    <div class="template-info">
+                                        <h4>Modèle de revue systématique</h4>
+                                        <p>Modèle pour les revues systématiques et méta-analyses, suivant les recommandations PRISMA.</p>
+                                        <div class="template-links">
+                                            <a href="templates/revue-systematique.docx"><i class="fas fa-download"></i> Word (.docx)</a>
+                                            <a href="templates/revue-systematique.pdf"><i class="fas fa-file-pdf"></i> PDF</a>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="template-card">
+                                    <div class="template-icon">
+                                        <i class="fas fa-file-alt"></i>
+                                    </div>
+                                    <div class="template-info">
+                                        <h4>Modèle de rapport de cas</h4>
+                                        <p>Modèle pour les rapports de cas, suivant les recommandations CARE.</p>
+                                        <div class="template-links">
+                                            <a href="templates/rapport-cas.docx"><i class="fas fa-download"></i> Word (.docx)</a>
+                                            <a href="templates/rapport-cas.pdf"><i class="fas fa-file-pdf"></i> PDF</a>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="template-card">
+                                    <div class="template-icon">
+                                        <i class="fas fa-file-alt"></i>
+                                    </div>
+                                    <div class="template-info">
+                                        <h4>Modèle de lettre à l'éditeur</h4>
+                                        <p>Modèle pour les lettres à l'éditeur et la correspondance.</p>
+                                        <div class="template-links">
+                                            <a href="templates/lettre-editeur.docx"><i class="fas fa-download"></i> Word (.docx)</a>
+                                            <a href="templates/lettre-editeur.pdf"><i class="fas fa-file-pdf"></i> PDF</a>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="note-box">
+                                    <h4>Recommandations pour l'utilisation des modèles</h4>
+                                    <p>Téléchargez le modèle correspondant au type d'article que vous souhaitez soumettre. Remplacez le texte d'exemple par votre contenu en conservant la mise en forme. Suivez attentivement les instructions fournies dans le modèle pour chaque section.</p>
+                                </div>
+                                
+                                <p>Pour toute question concernant l'utilisation des modèles, n'hésitez pas à contacter notre équipe éditoriale à <a href="mailto:templates@rmu.org">templates@rmu.org</a>.</p>
+                            </div>
+                        </div>
+                    </section>
+                    
+                    <!-- Ethics Section -->
+                    <section id="ethique" class="instructions-section">
+                        <div class="instructions-card">
+                            <div class="instructions-header">
+                                <h2>Éthique de publication</h2>
+                            </div>
+                            <div class="instructions-body">
+                                <p>La Revue Médicale de l'Uélé adhère aux normes les plus élevées d'éthique de publication. Tous les auteurs, évaluateurs et éditeurs sont tenus de respecter ces normes pour assurer l'intégrité de la littérature scientifique.</p>
+                                
+                                <h3>Responsabilités des auteurs</h3>
+                                <ul>
+                                    <li><strong>Originalité</strong> : Les auteurs doivent garantir que leur travail est original et n'a pas été publié ailleurs.</li>
+                                    <li><strong>Plagiat</strong> : Tout emprunt à des travaux publiés ou non publiés doit être clairement cité. Le plagiat sous toutes ses formes constitue un comportement non éthique.</li>
+                                    <li><strong>Autorat</strong> : Seules les personnes ayant contribué significativement à la conception, l'exécution ou l'interprétation de l'étude devraient être listées comme auteurs. Tous les auteurs doivent approuver la version finale du manuscrit.</li>
+                                    <li><strong>Divulgation et conflits d'intérêts</strong> : Tous les auteurs doivent divulguer tout conflit d'intérêt financier ou autre pouvant influencer les résultats ou l'interprétation de leur manuscrit.</li>
+                                    <li><strong>Erreurs fondamentales</strong> : Les auteurs sont tenus de signaler rapidement à la rédaction toute erreur significative qu'ils découvriraient dans leur article publié.</li>
+                                </ul>
+                                
+                                <h3>Éthique de la recherche</h3>
+                                <ul>
+                                    <li><strong>Recherche impliquant des sujets humains</strong> : Les recherches impliquant des sujets humains doivent avoir été approuvées par un comité d'éthique approprié et respecter la Déclaration d'Helsinki.</li>
+                                    <li><strong>Consentement éclairé</strong> : Pour toute recherche impliquant des sujets humains, le consentement éclairé doit avoir été obtenu et mentionné dans l'article.</li>
+                                    <li><strong>Confidentialité</strong> : Les informations permettant d'identifier les participants doivent être protégées.</li>
+                                    <li><strong>Recherche animale</strong> : Les recherches impliquant des animaux doivent avoir été approuvées par un comité d'éthique et respecter les lois et réglementations applicables.</li>
+                                </ul>
+                                
+                                <h3>Processus d'évaluation par les pairs</h3>
+                                <p>Le processus d'évaluation par les pairs est fondamental pour maintenir la qualité et l'intégrité de notre revue :</p>
+                                <ul>
+                                    <li>Tous les manuscrits sont évalués en double aveugle par au moins deux experts indépendants.</li>
+                                    <li>Les évaluateurs sont tenus de déclarer tout conflit d'intérêts potentiel.</li>
+                                    <li>Les évaluateurs doivent traiter les manuscrits de manière confidentielle.</li>
+                                    <li>Les évaluations doivent être objectives, constructives et justifiées.</li>
+                                </ul>
+                                
+                                <h3>Politique anti-fraude</h3>
+                                <p>La RMU prend très au sérieux toute forme de fraude scientifique :</p>
+                                <ul>
+                                    <li><strong>Fabrication de données</strong> : Création de données ou résultats fictifs.</li>
+                                    <li><strong>Falsification</strong> : Manipulation des données, équipements ou processus de recherche.</li>
+                                    <li><strong>Plagiat</strong> : Appropriation des idées, méthodes ou résultats d'autrui sans attribution.</li>
+                                    <li><strong>Soumission multiple</strong> : Soumission du même manuscrit à plusieurs revues simultanément.</li>
+                                    <li><strong>Publication redondante</strong> : Publication de travaux déjà publiés sans référence appropriée.</li>
+                                </ul>
+                                
+                                <p>En cas de suspicion de fraude, la RMU se réserve le droit de contacter les institutions des auteurs et de retirer l'article si nécessaire.</p>
+                                
+                                <h3>Rétractations et corrections</h3>
+                                <p>La RMU suit les recommandations du COPE (Committee on Publication Ethics) concernant les rétractations et corrections :</p>
+                                <ul>
+                                    <li>Les erreurs mineures peuvent faire l'objet d'une correction.</li>
+                                    <li>Les erreurs graves affectant la fiabilité des résultats peuvent nécessiter une rétractation.</li>
+                                    <li>Toute rétractation sera clairement identifiée dans la version électronique et imprimée de la revue.</li>
+                                </ul>
+                                
+                                <div class="note-box">
+                                    <h4>Déclaration d'éthique</h4>
+                                    <p>En soumettant un article à la RMU, les auteurs confirment qu'ils ont lu et accepté ces principes éthiques. Tout manquement à ces principes peut entraîner le rejet du manuscrit ou, si l'article est déjà publié, sa rétractation et d'autres actions appropriées.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    <div class="licensee-box">
+                        <img src="https://licensebuttons.net/l/by/4.0/88x31.png" alt="Creative Commons License" class="licensee-logo">
+                        Cette œuvre est sous <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank">Licence Creative Commons Internationale Attribution 4.0</a>.
+                    </div>
+                </div>
+                
+                <!-- Sidebar -->
+                <aside class="sidebar">
+                    <div class="sidebar-about">
+                        <h3>À propos des soumissions</h3>
+                        <p>La Revue Médicale de l'Uélé accepte des soumissions dans tous les domaines de la médecine et des sciences biomédicales, avec un intérêt particulier pour les recherches pertinentes pour la santé en Afrique.</p>
+                    </div>
+                    
+                    <div class="useful-links">
+                        <h3>Liens utiles</h3>
+                        <ul>
+                            <li><a href="soumission.html"><i class="fas fa-file-upload"></i> Soumettre un article</a></li>
+                            <li><a href="publications.html"><i class="fas fa-book-reader"></i> Consulter nos publications</a></li>
+                            <li><a href="evaluateurs.html"><i class="fas fa-user-check"></i> Guide pour les évaluateurs</a></li>
+                            <li><a href="faq.html"><i class="fas fa-question-circle"></i> Questions fréquemment posées</a></li>
+                            <li><a href="contacts.html"><i class="fas fa-envelope"></i> Contacter l'équipe éditoriale</a></li>
+                            
+                        </ul>
+                    </div>
+                    
+                    <div class="current-volume">
+                        <h3>Volume 50 (Jan - Apr 2025)</h3>
+                        <div class="volume-cover">
+                            <img src="images/current-cover.jpg" alt="Volume 50 Cover">
+                        </div>
+                        <div class="cover-links">
+                            <a href="images/current-cover.jpg">This cover image JPEG</a> | 
+                            <a href="volumes/50/cover.pdf">PDF</a>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="footer-top">
+            <div class="container">
+                <div class="footer-columns">
+                    <div class="footer-column">
+                        <h3>À propos de la RMU</h3>
+                        <p>La Revue Médicale de l'Uélé est une publication scientifique dédiée à la recherche médicale en RDC et en Afrique centrale.</p>
+                        <div class="footer-logo">
+                            <img src="images/logo-RMU.png" alt="RMU Logo">
+                        </div>
+                    </div>
+                    <div class="footer-column">
+                        <h3>Liens rapides</h3>
+                        <ul>
+                            <li><a href="index.html">Accueil</a></li>
+                            <li><a href="publications.html#recent">Articles récents</a></li>
+                            <li><a href="publications.html#archives">Archives</a></li>
+                            <li><a href="soumission.html">Soumettre un article</a></li>
+                            <li><a href="auteurs.html#instructions">Instructions aux auteurs</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h3>Newsletter</h3>
+                        <p>Inscrivez-vous pour recevoir les dernières publications et actualités de la RMU.</p>
+                        <form class="newsletter-form">
+                            <input type="email" placeholder="Votre adresse email" required>
+                            <button type="submit" class="btn-subscribe">S'inscrire</button>
+                        </form>
+                    </div>
+                    <div class="footer-column">
+                        <h3>Contact</h3>
+                        <ul class="contact-info">
+                            <li><i class="fas fa-map-marker-alt"></i> Université de l'Uélé, RDC</li>
+                            <li><i class="fas fa-envelope"></i> <a href="mailto:contact@rmu.org">contact@rmu.org</a></li>
+                            <li><i class="fas fa-phone"></i> +243 81 234 5678</li>
+                        </ul>
+                        <div class="social-links">
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; 2025 Revue Médicale de l'Uélé. Tous droits réservés.</p>
+                <ul class="footer-links">
+                    <li><a href="privacy.html">Politique de confidentialité</a></li>
+                    <li><a href="terms.html">Conditions d'utilisation</a></li>
+                    <li><a href="cookies.html">Politique des cookies</a></li>
+                    <li><a href="">Powered by Dr. Mutanda DB</a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/navigation.js"></script>
+    <script src="js/search.js"></script>
+</body>
+</html>

@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comité Éditorial - Revue Médicale de l'Uélé</title>
+    <link rel="icon" type="img/x-icon" href="images/apple-touch-icon.png">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        .team-section {
+            padding: var(--space-lg) 0;
+        }
+        
+        .team-card {
+            background-color: var(--white);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm);
+            overflow: hidden;
+            margin-bottom: var(--space-xl);
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .team-card-header {
+            background-color: var(--primary-light);
+            padding: var(--space-md);
+            border-bottom: 3px solid var(--primary);
+        }
+        
+        .team-card-header h2 {
+            margin: 0;
+            color: var(--primary-dark);
+            font-size: 1.5rem;
+        }
+        
+        .team-card-body {
+            padding: var(--space-lg);
+        }
+        
+        .member-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: var(--space-xl);
+        }
+        
+        .member-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+        
+        .member-avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin-bottom: var(--space-md);
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .member-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .member-info h3 {
+            font-size: 1.2rem;
+            margin-bottom: var(--space-xs);
+            color: var(--gray-800);
+        }
+        
+        .member-title {
+            font-size: 0.9rem;
+            color: var(--gray-600);
+            margin-bottom: var(--space-sm);
+        }
+        
+        .member-institution {
+            font-size: 0.85rem;
+            color: var(--gray-700);
+            font-weight: 500;
+            margin-bottom: var(--space-sm);
+        }
+        
+        .member-bio {
+            font-size: 0.9rem;
+            color: var(--gray-600);
+            line-height: 1.5;
+        }
+        
+        .team-description {
+            margin-bottom: var(--space-lg);
+            padding: 0 var(--space-md);
+        }
+        
+        .team-description p {
+            margin-bottom: var(--space-md);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+        
+        @media (max-width: 768px) {
+            .member-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .team-card-body {
+                padding: var(--space-md);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Banner -->
+    <div class="top-banner">
+        <div class="container">
+            <div class="top-banner-content">
+                <div class="banner-dots"></div>
+                <div class="advertise">Advertise with the RMU</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Search Bar -->
+    <div class="search-bar">
+        <div class="container">
+            <form id="search-form">
+                <input type="text" placeholder="Rechercher..." name="search">
+                <button type="submit">Go</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Logo and Auth -->
+    <div class="site-header">
+        <div class="container">
+            <div class="logo-container">
+                <img src="images/logo-RMU.png" alt="Revue Médicale de l'Uélé Logo">
+                <div class="site-title">
+                    <h1></h1>
+                </div>
+            </div>
+            <div class="auth-links">
+                <a href="login.html" class="auth-link"><i class="fas fa-sign-in-alt"></i> CONNEXION</a>
+                <a href="register.html" class="auth-link"><i class="fas fa-user-plus"></i> S'INSCRIRE</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Navigation -->
+    <nav class="main-nav">
+        <div class="container">
+            <button class="mobile-menu-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul class="nav-menu">
+                <li><a href="index.html"><i class="fas fa-home"></i> Accueil</a></li>
+                <li class="has-submenu active">
+                    <a href="comite-editorial.html"><i class="fas fa-users"></i> Comité éditorial <i class="fas fa-chevron-down"></i></a>
+                    <ul class="submenu">
+                        <li><a href="comite-editorial.html#redacteur-chef">Rédacteur en chef</a></li>
+                        <li><a href="comite-editorial.html#comite-redaction">Comité de rédaction</a></li>
+                        <li><a href="comite-editorial.html#comite-scientifique">Comité scientifique</a></li>
+                    </ul>
+                </li>
+                <li class="has-submenu">
+                    <a href="publications.html"><i class="fas fa-book-open"></i> Publications <i class="fas fa-chevron-down"></i></a>
+                    <ul class="submenu">
+                        <li><a href="volumes.html">Volumes</a></li>
+                        <li><a href="publications.html">Publications</a></li>
+                    </ul>
+                </li>
+                <li class="has-submenu">
+                    <a href="auteurs.html"><i class="fas fa-pen-fancy"></i> Auteurs <i class="fas fa-chevron-down"></i></a>
+                    <ul class="submenu">
+                        <li><a href="auteurs.html#instructions">Instructions aux auteurs</a></li>
+                        <li><a href="auteurs.html#modeles">Modèles d'article</a></li>
+                        <li><a href="auteurs.html#ethique">Éthique de publication</a></li>
+                        <li><a href="author-guidelines.html">Author guidelines</a></li>
+                        <li><a href="soumission.html">Soumettre un article</a></li>
+                    </ul>
+                </li>
+                <li class="has-submenu">
+                    <a href="evaluateurs.html"><i class="fas fa-clipboard-check"></i> Évaluateurs <i class="fas fa-chevron-down"></i></a>
+                    <ul class="submenu">
+                        <li><a href="evaluateurs.html">Aux évaluateurs</a></li>
+                        <li><a href="reviewer-guidelines.html">Reviewer Guidelines</a></li>
+                        
+                    </ul>
+                </li>
+                <li><a href="soumission.html"><i class="fas fa-upload"></i> Soumission</a></li>
+                <li><a href="contacts.html"><i class="fas fa-envelope"></i> Contacts</a></li>
+                <li class="has-submenu">
+                    <a href="search-results.html"><i class="fas fa-search"></i> </a>
+                    <ul class="submenu">
+                        
+                        <div class="search-bar">
+                            <div class="container">
+                                <form id="search-form">
+                                    <input type="text" placeholder="Rechercher..." name="search">
+                                    <button type="submit">Go</button>
+                                </form>
+                            </div>
+                        </div>
+                        
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </nav>
+    <!-- Page Title -->
+    <div class="page-title">
+        <div class="container">
+            <h1>Comité Éditorial</h1>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Social Share Bar -->
+            <div class="social-share-bar">
+                <a href="#" class="share-btn twitter"><i class="fab fa-x-twitter"></i></a>
+                <a href="#" class="share-btn facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="share-btn whatsapp"><i class="fab fa-whatsapp"></i></a>
+                <a href="#" class="share-btn linkedin"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#" class="share-btn email"><i class="fas fa-envelope"></i></a>
+            </div>
+            <div class="content-wrapper">
+                <!-- Main Column -->
+                <div class="main-column">
+                    <!-- Editor-in-Chief Section -->
+                    <section id="redacteur-chef" class="team-section">
+                        <div class="team-card">
+                            <div class="team-card-header">
+                                <h2>Rédacteur en chef</h2>
+                            </div>
+                            <div class="team-card-body">
+                                <div class="team-description">
+                                    <p>Le Rédacteur en chef supervise l'ensemble des activités de la revue. Il veille à la qualité scientifique des publications, définit les orientations éditoriales et assure l'intégrité du processus d'évaluation par les pairs.</p>
+                                </div>
+                                
+                                <div class="member-grid">
+                                    <div class="member-card">
+                                        <div class="member-avatar">
+                                            <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBxASEhUSEBAQFRUQEBUVEBUVFRUVEA8VFRUXFhcWFRUYHSggGBolGxUVITEhJSkrLi4uFx8zODMtNygtLisBCgoKDg0OGhAQGi0dHSUtLS0tLSstLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tNy0tLS0tLS0rLf/AABEIAQ8AugMBIgACEQEDEQH/xAAbAAABBQEBAAAAAAAAAAAAAAACAQMEBQYHAP/EAEEQAAIBAgMFBAcHAQYHAQAAAAECAAMRBBIhBTFBUXEGYYGhEyIyVJGT0gcXQlKxwdGCFCMzYnLhFRZDorLw8eL/xAAZAQADAQEBAAAAAAAAAAAAAAAAAQIDBAX/xAAjEQACAgEFAAIDAQAAAAAAAAAAAQIRAxITITFRBEEiMmGB/9oADAMBAAIRAxEAPwDCr2CHvB+WPqhD7P195Pyx9U2qpHAs7NqPhwb8/TED7PR7y3yx9UUfZ4vvTfLH1TcgRbQ2o+D3p+mG+7xfem+WPqnvu7X3pvlj6pussICG1Hwe9P0wf3dr703yx9UX7ul96b5Y+qby0XLFtx8Ddn6YMfZyvvTfKH1xfu4X3pvlD65vQsUCG3Ee7P0wP3cL703yh9c993C+9N8ofXN8BFyxbcfA3Z+mA+7hfem+UPrnvu5X3pvlD65vssTLDbj4G7P0wX3cr703yh9cT7uV96b5Y+qb60TLHtxDdn6YE/Z0vvTfLH1T33dr703yx9U3pES0NqPgt2fpgvu7X3pvlj6p77vF96b5Y+qbu0S0e1Dwnen6YT7vV95b5Y+qCfs/X3lvlj6puysErHtQ8DfyemDPYIe8n5Y+qD/yIPeD8v8A/U3ZSBkhtQ8Fv5PR8CGBPAQwJRNCARbQgIVorGkABFtCtFAhZQNoQEW0JREAgWFlhBYYWIBsJFKxw2AuSAO/dGf7XT/MPOFoai2Llg2jiENuIPSeKwsQ1liERwiCRAdAERLQ4lo7FQBEEiOWiWjsVDRES0dtBKxktDREG0dIg2jFQdoYE8IUizQS0WehWiHQMICeAhKIDEAjirFtCUQAJRIm0toLSHAsdw5d5kxmCgsdyi8we0MS1RyTxMxy5NKNcWPWydUxxc3Zif08BJFGuJV0UMnUcPpOFzk+T0Y44pE+jWG8GxG6WmGxIfTj+solw8fS6m44TXFlaZlmwKS4LsiCVh02zAEcRPETus8+qGSsG0eIgERiAnrRSIkBCEQSI5BIjE0NkRLQyJ60BCxbRbQoiwbQgJ6KBEOhIQE8BFEVhQaiGoiII6oisKK3tDVy0SB+IgfvMhQS80Pa3FoUCKwLK3rgb10mbwKsxb1gArWFxqeU5c3LOzA9K6LXDUTylrRHdKehXcGwZCR1HnHP+NBDaqjC/EDMD8NePKcrT+jtjOP2XFgYxUWQae2SdVQ27xa/DjHW2lf2lYDnlP6jSNKQpOJc7MN0I5H9ZJYSDsSoGzFSCNNxvzliwnoQf4o8zIvyYwYDR1hAIl2Z0BEhWiWlA0JEIhT0YmgDEtDtEtAkWenodpNmgNoQE9aFaIKEtFURQIQEQwlEdSAojqCAUc/xtMitVzCxNZie/XQ/C0PCIt2vYXIIudL7j+g+Mte1uEyv6QA2qKLnhmGn6Wlfg1Vt404zz8n42ehj/NIm4Wgpv6oOlz16yPh8MlZ30BVBlQ71L8SOdtB4GFXoU7grTWy8NwY98nbNx5XfQtyy6qeh4TLV4dCgk+SPs/BBqCZlsyjKw1BDKcpHxENMIF3Fh3XuslVWZrvkekb+tYqVqDmQRv3QGw4YetVYg6EWUXHfYSlkFLHwN9mFyu1v+sGc9AwyW8GJ8ZoWkLYuHAzP/SvcN5/aT2E78d6Tzcv7DLCNmPMIBE0Mhu0S0MiJGAMEiHEjTEDPT09aMVBWiiKBCAkFUIFhWigRQIDEAhARQIoEQCgRxBECw1EAIXaChnw723rZvhv8iZkMMmtr2va00PaXtJSw9Jsjq9VkYIoIaxt7TW3AcuMyNcNTCX1FSmr024OGUEjqDOfPC+Tq+POuCZ6d7+wSOGoHwvLPB4l7WNF+60r8DVDpbv8AESzw1Nxuqt0uZyPg7FzyP1MWMtmVxrYkg21leisBa5/ynmOEsK2Iyrqbnv1lVV2stOxZS2oJW9rqDrrHGDk6QSnpXJr9n0MlJQd5Fz1OscYSuwPaXCVmyLUyudyOMpPQ7j4SzYT0apUeU3bsYYQSI8RAIjENWiWjhEAiMQBEExwwIACRPWimejEOBYQWKIoEko8BFAnhCuACSQABckmwA7zADwEPKBqSAOZ0Eyu3e2lKn6mGtUf83/TXp+Y+Uw20dp167XrVGbkCfVXoo0EdAdS2zt2hhkzMc7H2EQglu/uHfOddoO0eIxINzkS+lNb2/qP4jKdlI3SR6P1CbXtw/iUohZApbvKdN7EUaWMwYoVdTQOVSPaUD2WB6aeE5zSp3BsLi24ix8QZdfZrtQ4fF+jc2FQ5Ty19k/H9ZElaLiX+2dg1sGS5Ban+ddQP9a/h6yNTxrAXDCx7mnWTyPHQg6g9RMLtvZGFNS2HxC0zezIQfQBr7g4By9N3Scksbf6qzqhkS7dFXs0f2iqlJc5ZzqQLBVHtMb8AP2HGe7Z0UXEmlTFloUKaAcybuSe855s+yuy6OHzKHVq5t6Xmo3hVB1y63vx+EwPaHEZsRiH51nA6Kco/Sb4IU7ZlmnfBldqUzlzjehJ6jjNL2S7XVEQU6oNQDddvXXuB49JmsSudLXOrG9pCo3psuos17c9LfzN32YfR1tu1uD0u7gneMhJHW2kssFjKVZc1J1Ycbb16jeJy2iQdTygYeqy1LoxUjcQSCPhHpRJ1pljZEzWwe0Ts4pViGBYKH3MGPPmL2E1BEhqhDRgGOkQCIDG4s8YkYDwMKNiGskYazLfaJjSlFKSm3pWJbvVLafEj4TUrOefaRWb06LcWWkCo4m7G/wCnlAa7Moovpu5d0k0Vvv3g2PWR1J3geEeWuNG5GzjjbgfCWgY7iKeoktKZUX5a9bbx8Lx1qGYq0cx2gBlkjVZPWB5j4yp2nTNNlqrvU6y6oG5A7rr05eH8QcZhgykRNWikzq+xtoNi8EtSk4Wo9PKW35XAsf58Zg8PRdKzUyMrjeh9moOY6yT9ke0Sj1MK59oZk/1L/K/+Mu+3mEXPQqBSXZ2pixNzezDQb7a/GRjlol/BzWqJa7JwysgqsWzYcEUyfaQWuVbna5GvAzl+PqkoWO9ySf6jf950p3elg8QKlRWqKj57DVD6LQMRoW0F5zTFjS0cebYn9FWDYRjaeDICvyElU1u45cY+lVaiW56iOhELCV9OgkrCEXZzuUXMra65HljTpeooJ0LZmHFsvsj46+EYE/AhlAb8RbOepOadLoVhURXXc4v/AD5zmKsBqd//ALpN12SqXw9r6q7XHFb2I/eJ9CZaGAY6wjbCZgNtEhERLRgeBhqY2sMQAdWYH7TKNLPSa/8AeMhzLxyqRlbzI8JvknP/ALSKVJqqkB/ShRmP4CutrcbwGuzJYUm9gb9d8sauHFRLZbEDQ7ifGVlKmed7bucu8A9xY/7y0uBsXYdXNTsd6nKedxpJeNS4lfgGK16i94Yd9xv8paVd0pdCfZV4Sod3FTcfuPESe+ouNxGkqmJV5Z4Zr3HiOh3+d4ICPsrGnD4qnV/K4J7xxHwvOlbaqmricwbKmHFqb8FNg1Sr35QwA/zETmG0KXGavA7TNXDoGubBRV4Z8ptTpjmN7HmT3SdGp8BqpFp2gxxGHYIpSjUQJSU+25NRCar95APxmJxj6TXbddRRb0hDVXA/00RcWAHOYnHHSW0lwSnfI52dw1OvUam9Qr6vADMwOhsSbC03eC2BQpU8lOmArDKpK3YnmzHfOddn1y4hT+ZTbwK/zOs7LrEpcnhrMZPks5Nt3BlK5pm+h0vvKkXB+B+N4eKqkMtNFu2QXJ9lQSd58N06Jtza1AIyn0bvlIUWDWNrC/ITmmJxh9IVUXNhfhw3k8BKUrCifhaNtSbt+nQcJrux+0QCaB3tdwe+wuCOgvMRhSx1v1bcB3KP3/TdNL2HRTXzZbAI2Q8XP8Wv1lCZuGjRjzxkiZiBMS0UwYgBEcEbENZVE2OrOc/aCxOJ36KiDyv+86IhnMO2dS+Kqa7m/QAftBoceyop3tYEW485ZYQkrYC7KdLb2B/eQcNVA0sD1F5suxwT06+lsLD1NbAE2MJS0xcjWEdUkjPOlqi1L+0Cp6jUfvJtKsGuLzV9pOzAr1Wq0n9G5Ukpb1KrAeq1+BO4kd0wOFqFamU3BANwd4PfJxZlNcFZMTg+QNqCxEkYOpoDy0PQ/wC9oxtY7omzWuLHiJqZFlikuIWxcV6NWufYN0XhmPHwEFWuvTQ+EZwFNDVAqkhA2Zrb3CgnKO8mwHeZSbTtCatGqr4MDBvWqhmq1VU01G6khqAZ366gDjvmOxx4TZ7Z2g7UGpCwtiE/tJH4qpQstMf5aYUKB/lmNxIu1u+Sk12Pj6IzOaboyEhkQ2Ommbfoe4CTKWJqsPXqOQeBY2+G6QNqNlJI/MAe7QWkrBAWBkrsZNmbFQmrVJNkzANzawGgl5i8QAD3CZ/Yyekqi/4mLdBeJ9odcF5SFwCwIAHqoN55Ex6kfWGtRSSLWazeW6Ji69jlHjDwFPex38JoSzpGysT6SijE3NrNzuNI+ZnuyWLsWpE+1669RoR8LfCaJpElTJTGp6eaJJGBDBjYhCWQOpOVbdTPiqtzb+8bXuvOqpOSbRUnEVASf8Rr+BiZUexlE9ayAdSCf3EutlUvSVVFZxTFtWTW/K6nd1lVTDH2Bpw7+8nl+sn0xwzFidWP8DhG42qLTp2dSwqslMZzmKj1X3q45d1xOfdu8CKWJp4hB6tYFX5ZhqvTS4/pjWH2hWQkU6jqtrMAfa7tY1XAdcr3IJBtc2uNQZy4viyhPVZ05PkxnHTRU7TXMV7zEz5GAk6th009q49kRBs9bXcXbra3SdlHKOBrN/qF/EaH9oNGsUqoygEqwK31Fwbi/jPegvax3GOtQXjqY6AFargvSZr5a+Zz+aoVa585FrN65P5R58JOamCb21OvjNZX2DhXo4eulIL6WlaoBfKalM5SdTxMnPkUVqHig5PSc52uhYeqCSwTQAk3BI3CSD6SlTH91UJt+U7/AITfUMEqaAAeElrhgROB/L54R2r4vHLON7QxFWxzI4B/EVIHTUR3s0wDMx4ACdN2rs5ChUgEG4II0M5dSp+iapTJtlc3Pdw8Zphza5GebFoiWvpcxuTpeWFCrfRQT5CUVNuJIUDmfWMuNnYhCdHU35EGdaZyl72foscVTN7WvoN24k356aTdNMTsmpkrof8AOAeh0/ebapFJEPsaMCEYkkLGlhiNqYYMomx1Jy3tTSyYqqvNifBtZ1ANMH9odECsrgatTF++xI/QQaHB8lNTbIgsNTuHOPqci23s2/vMYV9Qx32sByjtAXOY8NB14mNGhIAygD4988KkaZp5TaOwJVPmd89mMjq5hgmFgP7v3gMwtfnEA5xtxCwHQ83uxDfZ1Mn8GIqAdDc/rOfXmqxG16eG2Zhg181atWZVG9gpK+A1Gsx+Sm8bSNcDSmmWDYhRxvHVxSEaETmOJ7R41n/u0Cr0DG3eY/T2xXcWaoV55VCn/aeevi5Gdz+TBGu7RbUp0kNyCToFHtHwnPRhPSO1QkAu1yCLgSYUub6k8ToT431j9LL3+ItO3D8dQ/rOPNneT+IGngTxcW5ZbRauy6Z/DqOWhkxGist+Np0UYA7MquPVYk5dVY79OB5zpma4B5gH4zmQokG950fBtelT76af+Ih9ES7CMCE0CKhDQMNTG4QjJHVMznbrAl6QqqP8PRuh3H4/rNCDDZFYFWFwwsw5gxiunZyXDvfqdOklk20HCQ9qNTo16tNGuEqMovv0PnGBtFeYkaqOldFkDCvKtseBuBMVNqKeB6aA+cNSHTLVTFdibABiSdAAST0AkPDYpnIVKVRjyAv57hLzZuExlNxVSn6NlGl3F/8AtvaRLNCK7HHFKXSK9gwv6r2XR7qwyHk2mh6xw4PEAqDQr3Zcyj0b3ZfzAW1HfNLhcBtLEUa7msAgfNVGY5nIAbx8eUrtobRx1ACoGz6BdSRlGutx1mb+R1Rew6bKcteBjc9QqHYlaSZaY4IGOY26kkyPTqVXJLBBmJLb95NzJRFj63IazoTtGPREp07aKb+REd9Fr6w8eKw8Rhc3MEbiJHz103gOPOFgSHypoyt3MNRHaZRtxvEw+PVxldSp741icFl1UG3dAKPVqbDVT4cDFoY0E5WGU8juPQxpa53HzjdZgRZhFZVFqrc50PDC1NBypr/4icw2PQqVXWlTzHUXPBBzJ4TqNrAAbgLfDSV2jGfYJgzzGDESNXhAwIQlUQGphtVCKzHcqlj0UX/aAsqO2OM9HhHsdatqY/q3+QMBdujlGOvUdnO92LHqTeMNhiOEs6QPGx66H4iPqiHeCOu74zGjtTKMXXW57p69V9NdP/d80a4VDwEM0gNwhoDUQMNt3GUtM4YaaMOXeLGXdLtm4W9Si/8ASQw87GVT4e8DF4csthMpfHg/o0jnkvs3/ZjtOGwmJqlWVFBvce1ZNbW3yvqbdoYmmwQhrLdua95HCZTCVKyUGw4f+7beLa2JuRfkZV4/BgeyJm/jfZa+Q1/ppqYtvkgpffIWCxfpEUsR6RBkqjjdQAG8Vt4gx9qwG/jO1Pg5n2EFK94iioolfXxwG49Z6hhq9VkAXItW5SpU9SkQOIc6Hhu5xOSQaSTXr0+WsZbaRXQa92+RjgqhJBI0Nrg3B6HlJtDBKsVtjI6VKlXcoXvMv+x+wcPXDNWd2am1mp+yo4a2139/ESudgouIex8VUw+NR0R2p1xlrBQWy7hnsOWl+kfXZMuuDo2Hw1OkuSkiovJRb4855jDcxpjKOcRjEvEMSAwIogiEJZAazEfaHjg1SnRB/wANczdW3eQ85t1nOO29XNi2t+BVX4C/6kyZdFY/2KelHlYH4frpGEpH/wCR/D0tQOANz38pJ0FjSGkW08m6I0YAlZ7KJ5TPEwAH0cLA4IVaqqxso1Y8gNTEJlpsHCO7Zaaks5yi3xP7dIWl2Joq9pYEriQ9FWKkZXAFzbfmMnYfZNTEHJSRnYj8I3d5O4dTNrg9logZKbC40xOI3hL76VH8zncTNVs7CpRpqlOmEAG7j1Y8TMpT7NIrgwW3Ni1MJSp1VoYRDY03yUw7Lcb2ZhZieczDOxsHZmy+yCSQvQHcJ2HbFFatB0YXDC3Q85yTGYdqbFG3qfjyI6xY6Y5cDOaITCRecCoZqQRsW+4czLjYmJ9HVpseDAHodD5GZ9mu0sKB0jRMuVR0yoI00b2fifSUUfiV16jQ+YjhjOawDEitBvChjYMMGMiOLLoiyQgnJ9s1c+Jqtzqtb4mdSxNYJTdz+BGb4AmcipXJud5NzJma4e2yVSkmkIzSWSBJNhwQXhAwGMChEM85gKdYTa74CJWJ2XiKaekqU7IWy5gyMAeTZScvjNpsBaK0ctOqAoUf2vEDfrr6Cl3niZgMZWrGi6UwzZgAQBfje5kXZtetQwz5atSkzVNBr6rLusvA2vrMZTa4ZajZ1entjDgLZXsn+FTUALTF95JPrOeJhY7tYyi/oMo4Fi37LbznJKfafH+91NBfUqD4G2si1tpV6pJqVqjNbS+rMeVxrM7KNltn7TsQqmnSoUwWBAqEk27wvHfM3gu0NavVy4gqSVspChbka623/wC0rcJsuvV3IwuTdmvYePhLD/gfotcxLW37gI02mDLdmjNXdPUqmYA8dx6xKpnQuTNlcjesRLDDnSVt7Me8SdhmgSbPsbXLZ6O8g516HRv2M0zYI/mQHlc3/SY7YmI9Aq1QGu7es1tAhbIBm5ggm3Q8JoMebICMuaogZMwuLmw9Y9xPkeUUssYrl/wz2m5XXA9XplTZh05HoYzJmHbPR1DaKTfU5bC+p4aaf/BIUqMtSsiS0uhlTDUyvG06P5/Jv4hjalH8/wD2t/E21L0y0y8I/bDF5MI/OpZB4nXyBnPsPNB262mj+ipo1wCzNoRruG/xmew9RefkZlOSbOjFFqJPpiPCRkxCc/Iwxik/N5H+JNo1ofgtGziU/N5H+IBxKfm8jC0OgoQaR/7QvPyMdw1RGYKW0J10O7jwickFGh2PRKpmIPr66HhwkjFUKZGq353sdON790JNo0QLZt27RuHhErY6iQfW4Hg3LpMuH2VyiF/y5hibikN+67Zfhe0n4TZ1Kn7CIvQD9YqbQo2Hr+TfxFO0aX5/Jv4hwLkOokrMdSuNdAJN/wCIUfz+TfxIeIxlJ/xaDuOvlENFCCUYn8J0P8x2q0exlWmRo3kf4lauIUaZtOGh0lwlXANWN4kcY/gqkjV6y8/IwKWIUHf+suyaZs9lslRDRYkGxCi5swJDXA3FlNz/AFcgZqtn4UVKSZlDFTYkO2TOBvy7r2sT1nNlxaaHNu7jNJ2Z7RkF0qVSbjMpILMCND61r8R8JDgm+wcpQVxNjVsibzcggd99C3S27w75XXkWptaiTc1Lk7yQ9z5Rv/itH8/k38TeKUV2cbUn9H//2Q==" alt="Prof. LMB">
+                                        </div>
+                                        <div class="member-info">
+                                            <h3>Prof. Luc Mokassa Bakumobatane, MD, PhD</h3>
+                                            <div class="member-title">Professeur de Chirurgie traumatologique et orthopédique</div>
+                                            <div class="member-institution">Université de l'Uélé, Université de Kinshasa, RDC</div>
+                                            <div class="member-bio">
+                                                <p>Spécialiste en chirurgie Traumatologique et Orthopédique avec plusieurs années d'expérience dans la recherche médicale en Afrique centrale.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    
+                    <!-- Editorial Committee Section -->
+                    <section id="comite-redaction" class="team-section">
+                        <div class="team-card">
+                            <div class="team-card-header">
+                                <h2>Comité de rédaction</h2>
+                            </div>
+                            <div class="team-card-body">
+                                <div class="team-description">
+                                    <p>Le Comité de rédaction assiste le Rédacteur en chef dans la gestion quotidienne de la revue. Ses membres participent à l'évaluation préliminaire des manuscrits, coordonnent le processus d'évaluation par les pairs et contribuent aux décisions éditoriales.</p>
+                                </div>
+                                
+                                <div class="member-grid">
+                                    <div class="member-card">
+                                        <div class="member-avatar">
+                                            <img src="images/logo-RMU.png" alt="Dr. Marie Bokungu">
+                                        </div>
+                                        <div class="member-info">
+                                            <h3>Prof. xxxxx, MD, PhD</h3>
+                                            <div class="member-title">Rédacteur Adjoint - M I </div>
+                                            <div class="member-institution">CUU, Université de Kinshasa</div>
+                                            <div class="member-bio">
+                                                <p>Spécialiste en xxxx xxxxx avec un intérêt particulier pour les maladies xxxxxxx en milieu tropical.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="member-card">
+                                        <div class="member-avatar">
+                                            <img src="images/UNIUELE.JPG" alt="Prof. Emmanuel Luboya">
+                                        </div>
+                                        <div class="member-info">
+                                            <h3>Prof. XXXXX, MD, PhD</h3>
+                                            <div class="member-title">Rédacteur Adjoint - Médecine Clinique</div>
+                                            <div class="member-institution">Faculté de Médecine, Université de XXXX</div>
+                                            <div class="member-bio">
+                                                <p>Professeur de chirurgie avec une expertise en chirurgie digestive et en enseignement médical en contexte de ressources limitées.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="member-card">
+                                        <div class="member-avatar">
+                                            <img src="images/CLINIQUES DE L'UELE (2).JPG" alt="Dr. Claire Mbuyi">
+                                        </div>
+                                        <div class="member-info">
+                                            <h3>Prof. XXXX, PharmD, PhD</h3>
+                                            <div class="member-title">Rédactrice Adjointe - Pharmacologie</div>
+                                            <div class="member-institution">Faculté de Pharmacie, Université de xxxx</div>
+                                            <div class="member-bio">
+                                                <p>Pharmacienne et chercheure spécialisée en pharmacologie clinique et ethnopharmacologie avec un focus sur les plantes médicinales d'Afrique centrale.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="member-card">
+                                        <div class="member-avatar">
+                                            <img src="" alt="NAJ">
+                                        </div>
+                                        <div class="member-info">
+                                            <h3>CT. Nadi Aninyesi Jeannine, MD, MSc</h3>
+                                            <div class="member-title">Rédactrice Adjointe - Gynécologie et Obstétrique</div>
+                                            <div class="member-institution">Université de l'Uélé, Isiro</div>
+                                            <div class="member-bio">
+                                                <p>Médecin chercheur spécialisé en gynécologie et obstétrique.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="member-card">
+                                        <div class="member-avatar">
+                                            <img src="images/Nassuru.jpg" alt="Dr. Nassuru">
+                                        </div>
+                                        <div class="member-info">
+                                            <h3>CT. Nassuru Bala Nestor , MD, MSc</h3>
+                                            <div class="member-title">Rédacteur Adjoint - Chirurgie générale</div>
+                                            <div class="member-institution">Université de l'Uélé, Isiro</div>
+                                            <div class="member-bio">
+                                                <p>Médecin chercheur spécialisé en chirurgie générale.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="member-card">
+                                        <div class="member-avatar">
+                                            <img src="images/Badhoka.JPG" alt="Dr. Robert Kasongo">
+                                        </div>
+                                        <div class="member-info">
+                                            <h3>Dr. Badhoka Kano Jérome, MD, MSc</h3>
+                                            <div class="member-title">Rédacteur Adjoint - Pédiatrie</div>
+                                            <div class="member-institution">Université de l'Uélé, Isiro.</div>
+                                            <div class="member-bio">
+                                                <p>Médecin chercheur spécialisé en pédiatrie.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="member-card">
+                                        <div class="member-avatar">
+                                            <img src="images/Azako.jpg" alt="Dr. Robert Kasongo">
+                                        </div>
+                                        <div class="member-info">
+                                            <h3>Dr. Azako Tasema David, MD, MSc</h3>
+                                            <div class="member-title">Rédacteur Adjoint - Anatomie pathologique</div>
+                                            <div class="member-institution">Université de l'Uélé, Isiro</div>
+                                            <div class="member-bio">
+                                                <p>Médecin chercheur spécialisé en anatomie pathologique.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    
+                    <!-- Scientific Committee Section -->
+                    <section id="comite-scientifique" class="team-section">
+                        <div class="team-card">
+                            <div class="team-card-header">
+                                <h2>Comité scientifique</h2>
+                            </div>
+                            <div class="team-card-body">
+                                <div class="team-description">
+                                    <p>Le Comité scientifique est composé d'experts internationaux reconnus dans leurs domaines respectifs. Ils apportent leur expertise scientifique, garantissent la rigueur du processus d'évaluation et contribuent au rayonnement international de la revue.</p>
+                                </div>
+                                
+                                <div class="member-grid">
+                                    <div class="member-card">
+                                        <div class="member-avatar">
+                                            <img src="https://images.pexels.com/photos/5215024/pexels-photo-5215024.jpeg?auto=compress&cs=tinysrgb&w=300" alt="Prof. Amadou Diallo">
+                                        </div>
+                                        <div class="member-info">
+                                            <h3>Prof. xxxxxx, MD, PhD</h3>
+                                            <div class="member-title">Professeur de Médecine Tropicale</div>
+                                            <div class="member-institution">Université Cheikh Anta Diop, Sénégal</div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="member-card">
+                                        <div class="member-avatar">
+                                            <img src="https://images.pexels.com/photos/5998470/pexels-photo-5998470.jpeg?auto=compress&cs=tinysrgb&w=300" alt="Prof. Sarah Johnson">
+                                        </div>
+                                        <div class="member-info">
+                                            <h3>Prof. xxxxx, MD, PhD</h3>
+                                            <div class="member-title">Professeur d'Épidémiologie</div>
+                                            <div class="member-institution">London School of Hygiene & Tropical Medicine, UK</div>
+                                        </div>
+                                    </div>
+                                    
+                                    
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Editorial Staff Section -->
+                    <section id="staff" class="team-section">
+                        <div class="team-card">
+                            <div class="team-card-header">
+                                <h2>Service technique</h2>
+                            </div>
+                            <div class="team-card-body">
+                                <div class="team-description">
+                                    <p>Le service technique assure le développement, la maintenance et les mises à jour techniques du site web. En charge également de la mise en forme et de la conversion des articles en formats Word et PDF pour publication.</p>
+                                </div>
+                                
+                                <div class="member-grid">
+                                    <div class="member-card">
+                                        <div class="member-avatar">
+                                            <img src="images/IMG_6149.jpg" alt="Dr Boo">
+                                        </div>
+                                        <div class="member-info">
+                                            <h3>Dr. Boo Mutanda Dieudonné, MD, Cert. WD</h3>
+                                            <div class="member-title">Docteur en médecine générale, Webmestre, Maquettiste éditorial et Responsable technique et de la mise en page</div>
+                                            <div class="member-institution">Revue Médicale de l'Uélé</div>
+                                        </div>
+                                    </div>
+                                    
+                                    
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    
+                    <!-- Editorial Staff Section -->
+                    <section id="staff" class="team-section">
+                        <div class="team-card">
+                            <div class="team-card-header">
+                                <h2>Équipe administrative</h2>
+                            </div>
+                            <div class="team-card-body">
+                                <div class="team-description">
+                                    <p>L'équipe administrative assure le bon fonctionnement quotidien de la revue et gère les aspects logistiques et administratifs.</p>
+                                </div>
+                                
+                                <div class="member-grid">
+                                    <div class="member-card">
+                                        <div class="member-avatar">
+                                            <img src="images/logo-RMU.png" alt="Mme. Lydie Bokoko">
+                                        </div>
+                                        <div class="member-info">
+                                            <h3>XXXXXX</h3>
+                                            <div class="member-title">xxxxxxxxxxx xxxxxxxxxx</div>
+                                            <div class="member-institution">Revue Médicale de l'Uélé</div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="member-card">
+                                        <div class="member-avatar">
+                                            <img src="images/CLINIQUES DE L'UELE (2).JPG" alt="M. Pascal Moleka">
+                                        </div>
+                                        <div class="member-info">
+                                            <h3>xxxxxxxxxx</h3>
+                                            <div class="member-title">xxxxxxxx</div>
+                                            <div class="member-institution">Revue Médicale de l'Uélé</div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="member-card">
+                                        <div class="member-avatar">
+                                            <img src="images/logo-RMU.png" alt="xxxxxxx">
+                                        </div>
+                                        <div class="member-info">
+                                            <h3>xxxxxxxxx</h3>
+                                            <div class="member-title">Responsable communication</div>
+                                            <div class="member-institution">Revue Médicale de l'Uélé</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+                
+                <!-- Sidebar -->
+                <aside class="sidebar">
+                    <div class="sidebar-about">
+                        <h3>À propos du comité éditorial</h3>
+                        <p>Le comité éditorial de la Revue Médicale de l'Uélé est composé d'experts reconnus dans divers domaines de la médecine et de la santé publique. Leur expertise et leur dévouement garantissent la qualité scientifique des publications.</p>
+                    </div>
+                    
+                    <div class="useful-links">
+                        <h3>Liens utiles</h3>
+                        <ul>
+                            <li><a href="auteurs.html#instructions"><i class="fas fa-book-open"></i> Instructions aux auteurs</a></li>
+                            <li><a href="evaluateurs.html"><i class="fas fa-user-check"></i> Guide pour les évaluateurs</a></li>
+                            <li><a href="ethique.html"><i class="fas fa-balance-scale"></i> Politique éditoriale et éthique</a></li>
+                            <li><a href="soumission.html"><i class="fas fa-file-upload"></i> Soumettre un article</a></li>
+                            <li><a href="contacts.html"><i class="fas fa-envelope"></i> Contacter le comité éditorial</a></li>
+
+                        </ul>
+                    </div>
+                    
+                    <div class="current-volume">
+                        <h3>Volume 01 (Jan - Apr 2025)</h3>
+                        <div class="volume-cover">
+                            <img src="images/current-cover.jpg" alt="Volume 50 Cover">
+                        </div>
+                        <div class="cover-links">
+                            <a href="images/current-cover.jpg">This cover image JPEG</a> | 
+                            <a href="volumes/50/cover.pdf">PDF</a>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="footer-top">
+            <div class="container">
+                <div class="footer-columns">
+                    <div class="footer-column">
+                        <h3>À propos de la RMU</h3>
+                        <p>La Revue Médicale de l'Uélé est une publication scientifique dédiée à la recherche médicale en RDC et en Afrique centrale.</p>
+                        <div class="footer-logo">
+                            <img src="images/logo-RMU.png" alt="RMU Logo">
+                        </div>
+                    </div>
+                    <div class="footer-column">
+                        <h3>Liens rapides</h3>
+                        <ul>
+                            <li><a href="index.html">Accueil</a></li>
+                            <li><a href="publications.html#recent">Articles récents</a></li>
+                            <li><a href="publications.html#archives">Archives</a></li>
+                            <li><a href="soumission.html">Soumettre un article</a></li>
+                            <li><a href="auteurs.html#instructions">Instructions aux auteurs</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h3>Newsletter</h3>
+                        <p>Inscrivez-vous pour recevoir les dernières publications et actualités de la RMU.</p>
+                        <form class="newsletter-form">
+                            <input type="email" placeholder="Votre adresse email" required>
+                            <button type="submit" class="btn-subscribe">S'inscrire</button>
+                        </form>
+                    </div>
+                    <div class="footer-column">
+                        <h3>Contact</h3>
+                        <ul class="contact-info">
+                            <li><i class="fas fa-map-marker-alt"></i> Université de l'Uélé, RDC</li>
+                            <li><i class="fas fa-envelope"></i> <a href="mailto:contact@rmu.org">contact@rmu.org</a></li>
+                            <li><i class="fas fa-phone"></i> +243 81 234 5678</li>
+                        </ul>
+                        <div class="social-links">
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; 2025 Revue Médicale de l'Uélé. Tous droits réservés.</p>
+                <ul class="footer-links">
+                    <li><a href="privacy.html">Politique de confidentialité</a></li>
+                    <li><a href="terms.html">Conditions d'utilisation</a></li>
+                    <li><a href="cookies.html">Politique des cookies</a></li>
+                    <li><a href="">Powered by Dr. Mutanda DB</a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/navigation.js"></script>
+    <script src="js/search.js"></script>
+</body>
+</html>

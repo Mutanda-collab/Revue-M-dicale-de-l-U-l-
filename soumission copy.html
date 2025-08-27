@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soumission d'article - Revue Médicale de l'Uélé</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="icon" type="img/x-icon" href="images/apple-touch-icon.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.13/css/intlTelInput.min.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.13/js/intlTelInput.min.js"></script>
+    <!-- Select2 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+
+    <!-- jQuery + Select2 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.6.0/dist/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+
+    <!-- Style pour les drapeaux -->
+    <style>
+    .select2-container--default .select2-selection--single .select2-selection__rendered img,
+    .select2-results__option img {
+        width: 20px;
+        height: 14px;
+        margin-right: 6px;
+        vertical-align: middle;
+    }
+    </style>
+
+
+    <style>
+        .submission-section {
+            padding: var(--space-lg) 0;
+        }
+        
+        .submission-card {
+            background-color: var(--white);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm);
+            overflow: hidden;
+            margin-bottom: var(--space-xl);
+        }
+        
+        .submission-header {
+            background-color: var(--secondary);
+            padding: var(--space-md);
+            color: var(--white);
+        }
+        
+        .submission-header h2 {
+            margin: 0;
+            color: var(--white);
+            font-size: 1.5rem;
+        }
+        
+        .submission-body {
+            padding: var(--space-lg);
+        }
+        
+        .submission-intro {
+            margin-bottom: var(--space-lg);
+        }
+        
+        .submission-intro p {
+            margin-bottom: var(--space-md);
+            line-height: 1.7;
+        }
+        
+        .submission-steps {
+            margin-bottom: var(--space-lg);
+        }
+        
+        .step-item {
+            display: flex;
+            margin-bottom: var(--space-lg);
+        }
+        
+        .step-number {
+            flex-shrink: 0;
+            width: 40px;
+            height: 40px;
+            background-color: var(--secondary);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            margin-right: var(--space-md);
+        }
+        
+        .step-content h3 {
+            margin-top: 0;
+            margin-bottom: var(--space-sm);
+            color: var(--secondary);
+            font-size: 1.2rem;
+        }
+        
+        .step-content p {
+            margin-bottom: var(--space-sm);
+            line-height: 1.6;
+        }
+        
+        .step-content ul {
+            padding-left: var(--space-lg);
+            margin-bottom: var(--space-md);
+        }
+        
+        .step-content ul li {
+            margin-bottom: var(--space-sm);
+        }
+        
+        .submission-form {
+            background-color: var(--gray-100);
+            padding: var(--space-lg);
+            border-radius: var(--radius-md);
+            margin-bottom: var(--space-lg);
+        }
+        
+        .form-group {
+            margin-bottom: var(--space-md);
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: var(--space-xs);
+            font-weight: 500;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: var(--space-sm);
+            border: 1px solid var(--gray-300);
+            border-radius: var(--radius-sm);
+            font-family: var(--font-primary);
+            font-size: 1rem;
+        }
+        
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        .form-group select {
+            height: 40px;
+        }
+        
+        .file-upload {
+            margin-bottom: var(--space-md);
+        }
+        
+        .file-upload label {
+            display: block;
+            margin-bottom: var(--space-xs);
+            font-weight: 500;
+        }
+        
+        .file-upload-container {
+            border: 2px dashed var(--gray-300);
+            padding: var(--space-lg);
+            border-radius: var(--radius-sm);
+            text-align: center;
+            transition: border-color var(--transition-fast);
+            cursor: pointer;
+            background-color: var(--white);
+        }
+        
+        .file-upload-container:hover {
+            border-color: var(--primary);
+        }
+        
+        .file-upload-icon {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: var(--space-sm);
+        }
+        
+        .file-upload-text {
+            margin-bottom: var(--space-sm);
+        }
+        
+        .file-upload-info {
+            font-size: 0.8rem;
+            color: var(--gray-600);
+        }
+        
+        .file-upload input[type="file"] {
+            display: none;
+        }
+        
+        .form-actions {
+            text-align: center;
+            margin-top: var(--space-lg);
+        }
+        
+        .btn-submit {
+            background-color: var(--secondary);
+            color: var(--white);
+            border: none;
+            padding: var(--space-md) var(--space-xl);
+            border-radius: var(--radius-sm);
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color var(--transition-fast);
+        }
+        
+        .btn-submit:hover {
+            background-color: var(--secondary-light);
+        }
+        
+        .login-required-notice {
+            text-align: center;
+            padding: var(--space-lg);
+            background-color: var(--primary-light);
+            border-radius: var(--radius-md);
+        }
+        
+        .login-required-notice p {
+            margin-bottom: var(--space-md);
+            font-size: 1.1rem;
+            color: var(--gray-800);
+        }
+        
+        .login-actions {
+            display: flex;
+            justify-content: center;
+            gap: var(--space-md);
+        }
+        
+        .review-process {
+            margin-top: var(--space-xl);
+        }
+        
+        .process-steps {
+            display: flex;
+            justify-content: space-between;
+            margin: var(--space-xl) 0;
+            position: relative;
+        }
+        
+        .process-steps::before {
+            content: '';
+            position: absolute;
+            top: 30px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: var(--gray-300);
+            z-index: 1;
+        }
+        
+        .process-step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            flex: 1;
+        }
+        
+        .step-icon {
+            width: 60px;
+            height: 60px;
+            background-color: var(--white);
+            border: 2px solid var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: var(--space-sm);
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+        
+        .step-label {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--gray-700);
+            max-width: 120px;
+        }
+        
+        @media (max-width: 768px) {
+            .process-steps {
+                flex-direction: column;
+                align-items: center;
+                gap: var(--space-lg);
+            }
+            
+            .process-steps::before {
+                width: 2px;
+                height: 100%;
+                top: 0;
+                left: 50%;
+                transform: translateX(-50%);
+            }
+            
+            .process-step {
+                flex-direction: row;
+                text-align: left;
+                width: 100%;
+                gap: var(--space-md);
+            }
+            
+            .step-label {
+                max-width: none;
+            }
+            
+            .submission-body {
+                padding: var(--space-md);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Banner -->
+    <div class="top-banner">
+        <div class="container">
+            <div class="top-banner-content">
+                <div class="banner-dots"></div>
+                <div class="advertise">Advertise with the RMU</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Search Bar -->
+    <div class="search-bar">
+        <div class="container">
+            <form id="search-form">
+                <input type="text" placeholder="Rechercher..." name="search">
+                <button type="submit">Go</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Logo and Auth -->
+    <div class="site-header">
+        <div class="container">
+            <div class="logo-container">
+                <img src="images/logo-RMU.png" alt="Revue Médicale de l'Uélé Logo">
+                <div class="site-title">
+                    <h1></h1>
+                </div>
+            </div>
+            <div class="auth-links">
+                <a href="login.html" class="auth-link"><i class="fas fa-sign-in-alt"></i> CONNEXION</a>
+                <a href="register.html" class="auth-link"><i class="fas fa-user-plus"></i> S'INSCRIRE</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Navigation -->
+    <nav class="main-nav">
+        <div class="container">
+            <!-- Social Share Bar -->
+            <div class="social-share-bar">
+                <a href="#" class="share-btn twitter"><i class="fab fa-x-twitter"></i></a>
+                <a href="#" class="share-btn facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="share-btn whatsapp"><i class="fab fa-whatsapp"></i></a>
+                <a href="#" class="share-btn linkedin"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#" class="share-btn email"><i class="fas fa-envelope"></i></a>
+            </div>
+            <button class="mobile-menu-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul class="nav-menu">
+                <li><a href="index.html"><i class="fas fa-home"></i> Accueil</a></li>
+                <li class="has-submenu">
+                    <a href="comite-editorial.html"><i class="fas fa-users"></i> Comité éditorial <i class="fas fa-chevron-down"></i></a>
+                    <ul class="submenu">
+                        <li><a href="comite-editorial.html#redacteur-chef">Rédacteur en chef</a></li>
+                        <li><a href="comite-editorial.html#comite-redaction">Comité de rédaction</a></li>
+                        <li><a href="comite-editorial.html#comite-scientifique">Comité scientifique</a></li>
+                    </ul>
+                </li>
+                <li class="has-submenu">
+                    <a href="publications.html"><i class="fas fa-book-open"></i> Publications <i class="fas fa-chevron-down"></i></a>
+                    <ul class="submenu">
+                        <li><a href="volumes.html">Volumes</a></li>
+                        <li><a href="publications.html">Publications</a></li>
+                    </ul>
+                </li>
+                <li class="has-submenu">
+                    <a href="auteurs.html"><i class="fas fa-pen-fancy"></i> Auteurs <i class="fas fa-chevron-down"></i></a>
+                    <ul class="submenu">
+                        <li><a href="auteurs.html#instructions">Instructions aux auteurs</a></li>
+                        <li><a href="auteurs.html#modeles">Modèles d'article</a></li>
+                        <li><a href="auteurs.html#ethique">Éthique de publication</a></li>
+                        <li><a href="author-guidelines.html">Author guidelines</a></li>
+                        
+                    </ul>
+                </li>
+                <li class="has-submenu">
+                    <a href="evaluateurs.html"><i class="fas fa-clipboard-check"></i> Évaluateurs <i class="fas fa-chevron-down"></i></a>
+                    <ul class="submenu">
+                        <li><a href="evaluateurs.html">Aux évaluateurs</a></li>
+                        <li><a href="reviewer-guidelines.html">Reviewer Guidelines</a></li>
+                        
+                    </ul>
+                </li>
+                <li class="active"><a href="soumission.html"><i class="fas fa-upload"></i> Soumission</a></li>
+                <li><a href="contacts.html"><i class="fas fa-envelope"></i> Contacts</a></li>
+                <li class="has-submenu">
+                    <a href="search-results.html"><i class="fas fa-search"></i> </a>
+                    <ul class="submenu">
+                        
+                        <div class="search-bar">
+                            <div class="container">
+                                <form id="search-form">
+                                    <input type="text" placeholder="Rechercher..." name="search">
+                                    <button type="submit">Go</button>
+                                </form>
+                            </div>
+                        </div>
+                        
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Title -->
+    <div class="page-title">
+        <div class="container">
+            <h1>Soumettre un article</h1>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <div class="content-wrapper">
+                <!-- Main Column -->
+                <div class="main-column">
+                    <!-- Submission Section -->
+                    <section class="submission-section">
+                        <div class="submission-card">
+                            <div class="submission-header">
+                                <h2><i class="fas fa-upload"></i> Processus de soumission</h2>
+                            </div>
+                            <div class="submission-body">
+                                <div class="submission-intro">
+                                    <p>La Revue Médicale de l'Uélé vous remercie de l'intérêt que vous portez à notre journal. Soumettre un article à la RMU est un processus simple mais rigoureux qui garantit la qualité scientifique de nos publications.</p>
+                                    <p>Avant de soumettre votre article, assurez-vous d'avoir lu nos <a href="auteurs.html#instructions">instructions aux auteurs</a> et de vous être familiarisé avec notre <a href="auteurs.html#ethique">politique d'éthique de publication</a>.</p>
+                                </div>
+                                
+                                <div class="submission-steps">
+                                    <div class="step-item">
+                                        <div class="step-number">1</div>
+                                        <div class="step-content">
+                                            <h3>Préparez votre manuscrit</h3>
+                                            <p>Assurez-vous que votre manuscrit respecte nos consignes de format et de style :</p>
+                                            <ul>
+                                                <li>Utilisez nos <a href="auteurs.html#modeles">modèles d'article</a> pour le formatage.</li>
+                                                <li>Vérifiez que toutes les sections requises sont présentes.</li>
+                                                <li>Assurez-vous que les figures et tableaux sont de bonne qualité et correctement numérotés.</li>
+                                                <li>Vérifiez que vos références sont complètes et formatées selon le style Vancouver.</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="step-item">
+                                        <div class="step-number">2</div>
+                                        <div class="step-content">
+                                            <h3>Préparez les documents supplémentaires</h3>
+                                            <p>En plus de votre manuscrit principal, vous devez préparer :</p>
+                                            <ul>
+                                                <li>Une lettre de présentation (cover letter) adressée au rédacteur en chef.</li>
+                                                <li>Une page de titre incluant tous les auteurs et leurs affiliations.</li>
+                                                <li>Les déclarations de conflits d'intérêts pour tous les auteurs.</li>
+                                                <li>Les approbations éthiques pertinentes.</li>
+                                                <li>Un formulaire de cession des droits d'auteur signé.</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="step-item">
+                                        <div class="step-number">3</div>
+                                        <div class="step-content">
+                                            <h3>Créez ou connectez-vous à votre compte</h3>
+                                            <p>Pour soumettre un article, vous devez avoir un compte sur notre plateforme. Si vous n'avez pas encore de compte, vous pouvez en <a href="register.html">créer un ici</a>.</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="step-item">
+                                        <div class="step-number">4</div>
+                                        <div class="step-content">
+                                            <h3>Soumettez votre article</h3>
+                                            <p>Une fois connecté, vous pouvez soumettre votre article en suivant ces étapes :</p>
+                                            <ul>
+                                                <li>Remplissez tous les champs du formulaire de soumission.</li>
+                                                <li>Téléversez votre manuscrit principal et tous les documents supplémentaires.</li>
+                                                <li>Vérifiez soigneusement toutes les informations avant de finaliser la soumission.</li>
+                                                <li>Soumettez votre article en cliquant sur le bouton "Soumettre".</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="step-item">
+                                        <div class="step-number">5</div>
+                                        <div class="step-content">
+                                            <h3>Suivez l'état de votre soumission</h3>
+                                            <p>Après soumission, vous pouvez suivre l'état de votre article en vous connectant à votre compte. Vous recevrez également des notifications par email à chaque étape importante du processus d'évaluation.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Login Required Notice -->
+                                <div class="login-required-notice">
+                                    <p><i class="fas fa-info-circle"></i> Vous devez être connecté pour soumettre un article.</p>
+                                    <div class="login-actions">
+                                        <a href="login.html" class="btn-primary">Se connecter</a>
+                                        <a href="register.html" class="btn-secondary">Créer un compte</a>
+                                    </div>
+                                </div>
+                                
+                                <!-- Submission Form (would be shown only when logged in) -->
+                                <div class="submission-form" style="display: none;">
+                                    <h3>Formulaire de soumission</h3>
+                                    
+
+                                    <form id="article-submission-form" action="https://formsubmit.co/bc849c9ec43e53edaeb662aa25cb05b8" method="POST" enctype="multipart/form-data">
+                                       
+
+                                        
+                                        <div class="form-group">
+                                            <label for="article-title">Titre de l'article *</label>
+                                            <input type="text" id="article-title" name="article-title" required>
+                                        </div>
+                                        
+                                        <div class="form-group">
+                                            <label for="article-type">Type d'article *</label>
+                                            <select id="article-type" name="article-type" required>
+                                                <option value="">Sélectionnez le type d'article</option>
+                                                <option value="original">Article de recherche original</option>
+                                                <option value="review">Revue systématique / Méta-analyse</option>
+                                                <option value="case">Rapport de cas</option>
+                                                <option value="editorial">Éditorial / Commentaire</option>
+                                                <option value="letter">Lettre à l'éditeur</option>
+                                            </select>
+                                        </div>
+                                        
+                                        <div class="form-group">
+                                            <label for="article-abstract">Résumé (max 250 mots) *</label>
+                                            <textarea id="article-abstract" name="article-abstract" rows="6" required></textarea>
+                                            <div class="word-count">0/250 mots</div>
+                                          </div>
+                                        
+                                        <div class="form-group">
+                                            <label for="keywords">Mots-clés * (3-6 mots, séparés par des virgules)</label>
+                                            <input type="text" id="keywords" name="keywords" required>
+                                        </div>
+                                        <h4>Auteurs</h4>
+                                        <div id="authors-container">
+                                            <div class="author-entry">
+                                            <div class="form-group">
+                                                <label for="author-name-1">Nom complet de l'auteur *</label>
+                                                <input type="text" id="author-name-1" name="author-name-1" required>
+                                            </div>
+                                            
+                                            <div class="form-group">
+                                                <label for="author-email-1">Email de l'auteur *</label>
+                                                <input type="email" id="author-email-1" name="author-email-1" required>
+                                            </div>
+
+                                            <div class="form-group">
+                                                <label for="country-code">Indicatif du pays *</label>
+                                                <select id="country-code" name="country-code" required>
+                                                  <option value="">Sélectionnez le pays</option>
+                                                  <option value="+93">Afghanistan (+93)</option>
+                                                  <option value="+355">Albanie (+355)</option>
+                                                  <option value="+213">Algérie (+213)</option>
+                                                  <option value="+376">Andorre (+376)</option>
+                                                  <option value="+244">Angola (+244)</option>
+                                                  <option value="+54">Argentine (+54)</option>
+                                                  <option value="+374">Arménie (+374)</option>
+                                                  <option value="+61">Australie (+61)</option>
+                                                  <option value="+43">Autriche (+43)</option>
+                                                  <option value="+994">Azerbaïdjan (+994)</option>
+                                                  <option value="+973">Bahreïn (+973)</option>
+                                                  <option value="+880">Bangladesh (+880)</option>
+                                                  <option value="+32">Belgique (+32)</option>
+                                                  <option value="+229">Bénin (+229)</option>
+                                                  <option value="+591">Bolivie (+591)</option>
+                                                  <option value="+387">Bosnie-Herzégovine (+387)</option>
+                                                  <option value="+267">Botswana (+267)</option>
+                                                  <option value="+55">Brésil (+55)</option>
+                                                  <option value="+359">Bulgarie (+359)</option>
+                                                  <option value="+226">Burkina Faso (+226)</option>
+                                                  <option value="+257">Burundi (+257)</option>
+                                                  <option value="+855">Cambodge (+855)</option>
+                                                  <option value="+237">Cameroun (+237)</option>
+                                                  <option value="+1">Canada (+1)</option>
+                                                  <option value="+236">Centrafrique (+236)</option>
+                                                  <option value="+235">Tchad (+235)</option>
+                                                  <option value="+56">Chili (+56)</option>
+                                                  <option value="+86">Chine (+86)</option>
+                                                  <option value="+57">Colombie (+57)</option>
+                                                  <option value="+269">Comores (+269)</option>
+                                                  <option value="+242">Congo (Brazzaville) (+242)</option>
+                                                  <option value="+243">Congo (Kinshasa) (+243)</option>
+                                                  <option value="+506">Costa Rica (+506)</option>
+                                                  <option value="+225">Côte d'Ivoire (+225)</option>
+                                                  <option value="+385">Croatie (+385)</option>
+                                                  <option value="+357">Chypre (+357)</option>
+                                                  <option value="+420">République tchèque (+420)</option>
+                                                  <option value="+45">Danemark (+45)</option>
+                                                  <option value="+253">Djibouti (+253)</option>
+                                                  <option value="+1">Dominique (+1)</option>
+                                                  <option value="+593">Équateur (+593)</option>
+                                                  <option value="+20">Égypte (+20)</option>
+                                                  <option value="+503">El Salvador (+503)</option>
+                                                  <option value="+240">Guinée équatoriale (+240)</option>
+                                                  <option value="+372">Estonie (+372)</option>
+                                                  <option value="+251">Éthiopie (+251)</option>
+                                                  <option value="+679">Fidji (+679)</option>
+                                                  <option value="+358">Finlande (+358)</option>
+                                                  <option value="+33">France (+33)</option>
+                                                  <option value="+241">Gabon (+241)</option>
+                                                  <option value="+220">Gambie (+220)</option>
+                                                  <option value="+995">Géorgie (+995)</option>
+                                                  <option value="+49">Allemagne (+49)</option>
+                                                  <option value="+233">Ghana (+233)</option>
+                                                  <option value="+30">Grèce (+30)</option>
+                                                  <option value="+502">Guatemala (+502)</option>
+                                                  <option value="+224">Guinée (+224)</option>
+                                                  <option value="+245">Guinée-Bissau (+245)</option>
+                                                  <option value="+592">Guyana (+592)</option>
+                                                  <option value="+509">Haïti (+509)</option>
+                                                  <option value="+504">Honduras (+504)</option>
+                                                  <option value="+36">Hongrie (+36)</option>
+                                                  <option value="+91">Inde (+91)</option>
+                                                  <option value="+62">Indonésie (+62)</option>
+                                                  <option value="+964">Irak (+964)</option>
+                                                  <option value="+98">Iran (+98)</option>
+                                                  <option value="+353">Irlande (+353)</option>
+                                                  <option value="+972">Israël (+972)</option>
+                                                  <option value="+39">Italie (+39)</option>
+                                                  <option value="+81">Japon (+81)</option>
+                                                  <option value="+962">Jordanie (+962)</option>
+                                                  <option value="+254">Kenya (+254)</option>
+                                                  <option value="+965">Koweït (+965)</option>
+                                                  <option value="+856">Laos (+856)</option>
+                                                  <option value="+371">Lettonie (+371)</option>
+                                                  <option value="+961">Liban (+961)</option>
+                                                  <option value="+231">Libéria (+231)</option>
+                                                  <option value="+218">Libye (+218)</option>
+                                                  <option value="+370">Lituanie (+370)</option>
+                                                  <option value="+352">Luxembourg (+352)</option>
+                                                  <option value="+261">Madagascar (+261)</option>
+                                                  <option value="+265">Malawi (+265)</option>
+                                                  <option value="+60">Malaisie (+60)</option>
+                                                  <option value="+223">Mali (+223)</option>
+                                                  <option value="+356">Malte (+356)</option>
+                                                  <option value="+212">Maroc (+212)</option>
+                                                  <option value="+230">Maurice (+230)</option>
+                                                  <option value="+222">Mauritanie (+222)</option>
+                                                  <option value="+52">Mexique (+52)</option>
+                                                  <option value="+373">Moldavie (+373)</option>
+                                                  <option value="+377">Monaco (+377)</option>
+                                                  <option value="+976">Mongolie (+976)</option>
+                                                  <option value="+212">Sahara Occidental (+212)</option>
+                                                  <option value="+258">Mozambique (+258)</option>
+                                                  <option value="+95">Myanmar (+95)</option>
+                                                  <option value="+264">Namibie (+264)</option>
+                                                  <option value="+977">Népal (+977)</option>
+                                                  <option value="+31">Pays-Bas (+31)</option>
+                                                  <option value="+64">Nouvelle-Zélande (+64)</option>
+                                                  <option value="+227">Niger (+227)</option>
+                                                  <option value="+234">Nigéria (+234)</option>
+                                                  <option value="+47">Norvège (+47)</option>
+                                                  <option value="+92">Pakistan (+92)</option>
+                                                  <option value="+507">Panama (+507)</option>
+                                                  <option value="+595">Paraguay (+595)</option>
+                                                  <option value="+51">Pérou (+51)</option>
+                                                  <option value="+63">Philippines (+63)</option>
+                                                  <option value="+48">Pologne (+48)</option>
+                                                  <option value="+351">Portugal (+351)</option>
+                                                  <option value="+974">Qatar (+974)</option>
+                                                  <option value="+40">Roumanie (+40)</option>
+                                                  <option value="+7">Russie (+7)</option>
+                                                  <option value="+250">Rwanda (+250)</option>
+                                                  <option value="+966">Arabie Saoudite (+966)</option>
+                                                  <option value="+221">Sénégal (+221)</option>
+                                                  <option value="+381">Serbie (+381)</option>
+                                                  <option value="+248">Seychelles (+248)</option>
+                                                  <option value="+232">Sierra Leone (+232)</option>
+                                                  <option value="+65">Singapour (+65)</option>
+                                                  <option value="+421">Slovaquie (+421)</option>
+                                                  <option value="+386">Slovénie (+386)</option>
+                                                  <option value="+27">Afrique du Sud (+27)</option>
+                                                  <option value="+82">Corée du Sud (+82)</option>
+                                                  <option value="+34">Espagne (+34)</option>
+                                                  <option value="+94">Sri Lanka (+94)</option>
+                                                  <option value="+46">Suède (+46)</option>
+                                                  <option value="+41">Suisse (+41)</option>
+                                                  <option value="+963">Syrie (+963)</option>
+                                                  <option value="+886">Taïwan (+886)</option>
+                                                  <option value="+992">Tadjikistan (+992)</option>
+                                                  <option value="+255">Tanzanie (+255)</option>
+                                                  <option value="+66">Thaïlande (+66)</option>
+                                                  <option value="+228">Togo (+228)</option>
+                                                  <option value="+216">Tunisie (+216)</option>
+                                                  <option value="+90">Turquie (+90)</option>
+                                                  <option value="+256">Ouganda (+256)</option>
+                                                  <option value="+380">Ukraine (+380)</option>
+                                                  <option value="+971">Émirats arabes unis (+971)</option>
+                                                  <option value="+44">Royaume-Uni (+44)</option>
+                                                  <option value="+1">États-Unis (+1)</option>
+                                                  <option value="+598">Uruguay (+598)</option>
+                                                  <option value="+998">Ouzbékistan (+998)</option>
+                                                  <option value="+58">Venezuela (+58)</option>
+                                                  <option value="+84">Viêt Nam (+84)</option>
+                                                  <option value="+967">Yémen (+967)</option>
+                                                  <option value="+260">Zambie (+260)</option>
+                                                  <option value="+263">Zimbabwe (+263)</option>
+                                                </select>
+                                              </div>
+
+                                              <div class="form-group">
+                                                <label for="phone-number">Numéro de téléphone *</label>
+                                                <input type="tel" id="phone-number" name="phone-number" required>
+                                              </div>
+
+                                              <input type="hidden" id="full-phone" name="full-phone">
+
+                                              
+                                              
+                                              
+                                            
+                                            <div class="form-group">
+                                                <label for="author-affiliation-1">Affiliation *</label>
+                                                <input type="text" id="author-affiliation-1" name="author-affiliation-1" required>
+                                            </div>
+                                            
+                                            <div class="form-group">
+                                                <label for="author-orcid-1">ORCID (si disponible)</label>
+                                                <input type="text" id="author-orcid-1" name="author-orcid-1">
+                                            </div>
+                                            </div>
+                                        </div>
+                                        
+                                        <button type="button" id="add-author" class="btn btn-secondary">
+                                            <i class="fas fa-plus"></i> Ajouter un auteur
+                                        </button>
+                                        
+                                        <div class="file-upload">
+                                            <label>Manuscrit principal (document Word) *</label>
+                                            <label for="manuscript-file" class="file-upload-container">
+                                                <div class="file-upload-icon">
+                                                    <i class="fas fa-file-word"></i>
+                                                </div>
+                                                <div class="file-upload-text">
+                                                    Cliquez pour sélectionner ou glissez-déposez votre fichier
+                                                </div>
+                                                <div class="file-upload-info">
+                                                    Formats acceptés : .doc, .docx | Taille maximale : 10 MB
+                                                </div>
+                                                <input type="file" id="manuscript-file" name="manuscript-file" accept=".doc,.docx" required>
+                                            </label>
+                                        </div>
+                                       
+                                                                        
+                                        <div class="file-upload">
+                                            <label>Lettre de présentation (Cover Letter) *</label>
+                                            <label for="cover-letter-file" class="file-upload-container">
+                                                <div class="file-upload-icon">
+                                                    <i class="fas fa-file-alt"></i>
+                                                </div>
+                                                <div class="file-upload-text">
+                                                    Cliquez pour sélectionner ou glissez-déposez votre fichier
+                                                </div>
+                                                <div class="file-upload-info">
+                                                    Formats acceptés : .doc, .docx, .pdf | Taille maximale : 5 MB
+                                                </div>
+                                                <input type="file" id="cover-letter-file" name="cover-letter-file" accept=".doc,.docx,.pdf" required>
+                                            </label>
+                                        </div>
+                                        
+                                        <div class="file-upload">
+                                            <label>Figures et tableaux (si non inclus dans le manuscrit principal)</label>
+                                            <label for="figures-file" class="file-upload-container">
+                                                <div class="file-upload-icon">
+                                                    <i class="fas fa-file-image"></i>
+                                                </div>
+                                                <div class="file-upload-text">
+                                                    Cliquez pour sélectionner ou glissez-déposez votre fichier
+                                                </div>
+                                                <div class="file-upload-info">
+                                                    Formats acceptés : .jpg, .png, .tiff, .pdf | Taille maximale : 20 MB
+                                                </div>
+                                                <input type="file" id="figures-file" name="figures-file" accept=".jpg,.png,.tiff,.pdf" multiple>
+                                            </label>
+                                        </div>
+                                        
+                                        <div class="file-upload">
+                                            <label>Documents supplémentaires (approbation éthique, conflits d'intérêts, etc.)</label>
+                                            <label for="supplementary-files" class="file-upload-container">
+                                                <div class="file-upload-icon">
+                                                    <i class="fas fa-file-pdf"></i>
+                                                </div>
+                                                <div class="file-upload-text">
+                                                    Cliquez pour sélectionner ou glissez-déposez vos fichiers
+                                                </div>
+                                                <div class="file-upload-info">
+                                                    Formats acceptés : .doc, .docx, .pdf | Taille maximale : 10 MB
+                                                </div>
+                                                <input type="file" id="supplementary-files" name="supplementary-files" accept=".doc,.docx,.pdf" multiple>
+                                            </label>
+                                        </div>
+                                        
+                                        <div class="form-group">
+                                            <label for="comments">Commentaires pour l'éditeur (optionnel)</label>
+                                            <textarea id="comments" name="comments"></textarea>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="cover-letter">Lettre d'accompagnement *</label>
+                                            <textarea id="cover-letter" name="cover-letter" rows="6" required></textarea>
+                                          </div>
+                                          
+                                          <div class="form-group checkbox-group">
+                                            <input type="checkbox" id="agreement-1" name="agreement-1" required>
+                                            <label for="agreement-1">Je confirme que ce manuscrit n'est pas actuellement soumis à une autre revue et n'a pas été publié ailleurs. *</label>
+                                          </div>
+                                          
+                                          <div class="form-group checkbox-group">
+                                            <input type="checkbox" id="agreement-2" name="agreement-2" required>
+                                            <label for="agreement-2">Je confirme avoir lu et accepté les <a href="#">conditions de publication</a> et la <a href="#">politique éditoriale</a> de la revue. *</label>
+                                          </div>
+                                        
+                                        <div class="form-actions">
+                                            <button type="submit" class="btn-submit" id="btn-submit">Soumettre l'article</button>
+
+                                        </div>
+                                    </form>
+                                    
+                               
+                                <script>
+                                    document.getElementById("article-submission-form").addEventListener("submit", function(e) {
+                                        // Ne pas empêcher l’envoi — on laisse le formulaire partir
+                                        let submitBtn = document.getElementById("btn-submit");
+                                        if (submitBtn) {
+                                            submitBtn.textContent = "Envoi en cours...";
+                                            submitBtn.disabled = true;
+                                        }
+                                    });
+                                    </script>
+                                    
+                                    
+                            
+                                  
+                                <!-- Review Process Section -->
+                                <div class="review-process">
+                                    <h3>Processus d'évaluation</h3>
+                                    <p>Une fois soumis, votre article suivra le processus d'évaluation suivant :</p>
+                                    
+                                    <div class="process-steps">
+                                        <div class="process-step">
+                                            <div class="step-icon">
+                                                <i class="fas fa-check-circle"></i>
+                                            </div>
+                                            <div class="step-label">Vérification initiale</div>
+                                        </div>
+                                        
+                                        <div class="process-step">
+                                            <div class="step-icon">
+                                                <i class="fas fa-user-edit"></i>
+                                            </div>
+                                            <div class="step-label">Évaluation par le comité de rédaction</div>
+                                        </div>
+                                        
+                                        <div class="process-step">
+                                            <div class="step-icon">
+                                                <i class="fas fa-users"></i>
+                                            </div>
+                                            <div class="step-label">Évaluation par les pairs</div>
+                                        </div>
+                                        
+                                        <div class="process-step">
+                                            <div class="step-icon">
+                                                <i class="fas fa-edit"></i>
+                                            </div>
+                                            <div class="step-label">Révision et décision</div>
+                                        </div>
+                                        
+                                        <div class="process-step">
+                                            <div class="step-icon">
+                                                <i class="fas fa-book"></i>
+                                            </div>
+                                            <div class="step-label">Publication</div>
+                                        </div>
+                                    </div>
+                                    
+                                    <p>Le délai moyen entre la soumission et la première décision est de 4 à 6 semaines. Le délai entre l'acceptation et la publication en ligne est d'environ 4 semaines.</p>
+                                    
+                                    <p>Pour toute question concernant le processus de soumission, n'hésitez pas à contacter notre équipe éditoriale à <a href="mailto:submissions@rmu.org">submissions@rmu.org</a>.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+                
+                <!-- Sidebar -->
+                <aside class="sidebar">
+                    <div class="sidebar-about">
+                        <h3>À propos des soumissions</h3>
+                        <p>La Revue Médicale de l'Uélé publie des articles originaux, des revues systématiques, des rapports de cas et d'autres types d'articles scientifiques dans tous les domaines de la médecine et des sciences biomédicales.</p>
+                    </div>
+                  
+                    
+
+                    <div class="useful-links">
+                        <h3>Liens utiles</h3>
+                        <ul>
+                            <li><a href="auteurs.html#instructions"><i class="fas fa-book-open"></i> Instructions aux auteurs</a></li>
+                            <li><a href="auteurs.html#modeles"><i class="fas fa-file-alt"></i> Modèles d'article</a></li>
+                            <li><a href="auteurs.html#ethique"><i class="fas fa-scale-balanced"></i> Éthique de publication</a></li>
+                            <li><a href="evaluateurs.html"><i class="fas fa-user-check"></i> Guide pour les évaluateurs</a></li>
+                            <li><a href="faq.html"><i class="fas fa-question-circle"></i> Questions fréquemment posées</a></li>
+
+                        </ul>
+                    </div>
+                    
+                    <div class="current-volume">
+                        <h3>Volume 01 (Jan - Apr 2025)</h3>
+                        <div class="volume-cover">
+                            <img src="images/current-cover.jpg" alt="Volume 50 Cover">
+                        </div>
+                        <div class="cover-links">
+                            <a href="images/current-cover.jpg">This cover image JPEG</a> | 
+                            <a href="volumes/50/cover.pdf">PDF</a>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="footer-top">
+            <div class="container">
+                <div class="footer-columns">
+                    <div class="footer-column">
+                        <h3>À propos de la RMU</h3>
+                        <p>La Revue Médicale de l'Uélé est une publication scientifique dédiée à la recherche médicale en RDC et en Afrique centrale.</p>
+                        <div class="footer-logo">
+                            <img src="images/logo-RMU.png" alt="RMU Logo">
+                        </div>
+                    </div>
+                    <div class="footer-column">
+                        <h3>Liens rapides</h3>
+                        <ul>
+                            <li><a href="index.html">Accueil</a></li>
+                            <li><a href="publications.html#recent">Articles récents</a></li>
+                            <li><a href="publications.html#archives">Archives</a></li>
+                            <li><a href="soumission.html">Soumettre un article</a></li>
+                            <li><a href="auteurs.html#instructions">Instructions aux auteurs</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h3>Newsletter</h3>
+                        <p>Inscrivez-vous pour recevoir les dernières publications et actualités de la RMU.</p>
+                        <form class="newsletter-form">
+                            <input type="email" placeholder="Votre adresse email" required>
+                            <button type="submit" class="btn-subscribe">S'inscrire</button>
+                        </form>
+                    </div>
+                    <div class="footer-column">
+                        <h3>Contact</h3>
+                        <ul class="contact-info">
+                            <li><i class="fas fa-map-marker-alt"></i> Université de l'Uélé, RDC</li>
+                            <li><i class="fas fa-envelope"></i> <a href="mailto:contact@rmu.org">contact@rmu.org</a></li>
+                            <li><i class="fas fa-phone"></i> +243 81 234 5678</li>
+                        </ul>
+                        <div class="social-links">
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; 2025 Revue Médicale de l'Uélé. Tous droits réservés.</p>
+                <ul class="footer-links">
+                    <li><a href="privacy.html">Politique de confidentialité</a></li>
+                    <li><a href="terms.html">Conditions d'utilisation</a></li>
+                    <li><a href="cookies.html">Politique des cookies</a></li>
+                    <li><a href="">Powered by Dr. Mutanda DB</a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/navigation.js"></script>
+    <script src="js/search.js"></script>
+    <script src="js/soumission.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // File upload preview functionality
+            const fileInputs = document.querySelectorAll('input[type="file"]');
+            
+            fileInputs.forEach(input => {
+                input.addEventListener('change', function() {
+                    const fileUploadContainer = this.parentElement;
+                    const fileUploadText = fileUploadContainer.querySelector('.file-upload-text');
+                    
+                    if (this.files.length > 0) {
+                        if (this.multiple && this.files.length > 1) {
+                            fileUploadText.textContent = `${this.files.length} fichiers sélectionnés`;
+                        } else {
+                            fileUploadText.textContent = this.files[0].name;
+                        }
+                        
+                        fileUploadContainer.style.borderColor = 'var(--success)';
+                    } else {
+                        fileUploadText.textContent = 'Cliquez pour sélectionner ou glissez-déposez votre fichier';
+                        fileUploadContainer.style.borderColor = 'var(--gray-300)';
+                    }
+                });
+            });
+            
+            // Drag and drop functionality for file uploads
+            const fileContainers = document.querySelectorAll('.file-upload-container');
+            
+            fileContainers.forEach(container => {
+                container.addEventListener('dragover', function(e) {
+                    e.preventDefault();
+                    this.style.borderColor = 'var(--primary)';
+                    this.style.backgroundColor = 'var(--primary-light)';
+                });
+                
+                container.addEventListener('dragleave', function() {
+                    this.style.borderColor = 'var(--gray-300)';
+                    this.style.backgroundColor = 'var(--white)';
+                });
+                
+                container.addEventListener('drop', function(e) {
+                    e.preventDefault();
+                    this.style.borderColor = 'var(--success)';
+                    this.style.backgroundColor = 'var(--white)';
+                    
+                    const fileInput = this.querySelector('input[type="file"]');
+                    const fileUploadText = this.querySelector('.file-upload-text');
+                    const dt = e.dataTransfer;
+                    
+                    if (fileInput && dt.files.length > 0) {
+                        fileInput.files = dt.files;
+                        
+                        if (fileInput.multiple && dt.files.length > 1) {
+                            fileUploadText.textContent = `${dt.files.length} fichiers sélectionnés`;
+                        } else {
+                            fileUploadText.textContent = dt.files[0].name;
+                        }
+                    }
+                });
+            });
+        });
+    </script>
+    <script>
+        // login.js
+document.getElementById("login-form").addEventListener("submit", function(e) {
+    ;
+    localStorage.setItem("connected", "true");
+    window.location.href = "soumission.html";
+});
+
+    </script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            if (localStorage.getItem("connected") === "true") {
+                document.querySelector(".submission-form").style.display = "block";
+                document.querySelector(".login-required-notice").style.display = "none";
+            } else {
+                document.querySelector(".submission-form").style.display = "none";
+                document.querySelector(".login-required-notice").style.display = "block";
+            }
+        });
+    </script>
+
+<script>
+  const countryCodeSelect = document.getElementById("country-code");
+  const phoneInput = document.getElementById("phone-number");
+  const fullPhoneInput = document.getElementById("full-phone");
+
+  function updateFullPhone() {
+    const countryCode = countryCodeSelect.value.trim();
+    let phone = phoneInput.value.trim();
+
+    // Supprime les zéros en début de numéro
+    phone = phone.replace(/^0+/, "");
+
+    // Assemble l’indicatif et le numéro
+    if (countryCode && phone) {
+      fullPhoneInput.value = countryCode + phone;
+    } else {
+      fullPhoneInput.value = "";
+    }
+  }
+
+  countryCodeSelect.addEventListener("change", updateFullPhone);
+  phoneInput.addEventListener("input", updateFullPhone);
+</script>
+
+  
+    
+</body>
+</html>

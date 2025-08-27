@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Résultats de recherche - Revue Médicale de l'Uélé</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="icon" type="img/x-icon" href="images/apple-touch-icon.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        .search-results-header {
+            padding: var(--space-lg) 0;
+            background-color: var(--primary-light);
+            margin-bottom: var(--space-lg);
+        }
+        
+        .search-results-header h2 {
+            margin: 0;
+            font-size: 1.5rem;
+            color: var(--gray-800);
+        }
+        
+        .search-term {
+            font-weight: 700;
+            color: var(--primary-dark);
+        }
+        
+        .search-meta {
+            display: flex;
+            align-items: center;
+            color: var(--gray-600);
+            margin-top: var(--space-xs);
+            font-size: 0.9rem;
+        }
+        
+        .search-count {
+            margin-left: var(--space-xs);
+            font-weight: 500;
+        }
+        
+        .search-results-container {
+            background-color: var(--white);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm);
+            overflow: hidden;
+            margin-bottom: var(--space-xl);
+        }
+        
+        .search-results-body {
+            padding: var(--space-lg);
+        }
+        
+        .search-result {
+            padding: var(--space-md) 0;
+            border-bottom: 1px solid var(--gray-200);
+        }
+        
+        .search-result:last-child {
+            border-bottom: none;
+        }
+        
+        .result-title {
+            margin-bottom: var(--space-xs);
+            font-size: 1.2rem;
+        }
+        
+        .result-title a {
+            color: var(--primary);
+        }
+        
+        .result-type {
+            color: var(--danger);
+            font-size: 0.9rem;
+            font-weight: 400;
+        }
+        
+        .result-authors {
+            color: var(--gray-700);
+            font-size: 0.9rem;
+            margin-bottom: var(--space-xs);
+        }
+        
+        .result-excerpt {
+            color: var(--gray-600);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: var(--space-sm);
+        }
+        
+        .result-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-xs);
+            margin-top: var(--space-sm);
+        }
+        
+        .no-results {
+            padding: var(--space-lg);
+            text-align: center;
+            color: var(--gray-700);
+        }
+        
+        .no-results ul {
+            display: inline-block;
+            text-align: left;
+            margin-top: var(--space-md);
+        }
+        
+        .no-results li {
+            margin-bottom: var(--space-xs);
+        }
+        
+        .search-sidebar h3 {
+            margin-bottom: var(--space-md);
+            font-size: 1.1rem;
+        }
+        
+        .filter-section {
+            margin-bottom: var(--space-lg);
+        }
+        
+        .filter-options {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-xs);
+        }
+        
+        .filter-option {
+            display: flex;
+            align-items: center;
+            gap: var(--space-xs);
+        }
+        
+        .filter-option label {
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+        
+        .filter-count {
+            font-size: 0.8rem;
+            color: var(--gray-600);
+        }
+        
+        .btn-filter {
+            background-color: var(--gray-200);
+            color: var(--gray-800);
+            border: none;
+            padding: var(--space-sm) var(--space-md);
+            border-radius: var(--radius-sm);
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: background-color var(--transition-fast);
+            margin-top: var(--space-md);
+        }
+        
+        .btn-filter:hover {
+            background-color: var(--gray-300);
+        }
+        
+        .search-loading {
+            text-align: center;
+            padding: var(--space-xl);
+        }
+        
+        .loading-spinner {
+            display: inline-block;
+            width: 50px;
+            height: 50px;
+            border: 5px solid var(--gray-200);
+            border-radius: 50%;
+            border-top-color: var(--primary);
+            animation: spin 1s linear infinite;
+            margin-bottom: var(--space-md);
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        @media (max-width: 768px) {
+            .search-results-body {
+                padding: var(--space-md);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Banner -->
+    <div class="top-banner">
+        <div class="container">
+            <div class="top-banner-content">
+                <div class="banner-dots"></div>
+                <div class="advertise">Advertise with the RMU</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Search Bar -->
+    <div class="search-bar">
+        <div class="container">
+            <form id="search-form">
+                <input type="text" placeholder="Rechercher..." name="search">
+                <button type="submit">Go</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Logo and Auth -->
+    <div class="site-header">
+        <div class="container">
+            <div class="logo-container">
+                <img src="images/logo-RMU.png" alt="Revue Médicale de l'Uélé Logo">
+                <div class="site-title">
+                    <h1></h1>
+                </div>
+            </div>
+            <div class="auth-links">
+                <a href="login.html" class="auth-link"><i class="fas fa-sign-in-alt"></i> CONNEXION</a>
+                <a href="register.html" class="auth-link"><i class="fas fa-user-plus"></i> S'INSCRIRE</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Navigation -->
+    <nav class="main-nav">
+        <div class="container">
+            <!-- Social Share Bar -->
+            <div class="social-share-bar">
+                <a href="#" class="share-btn twitter"><i class="fab fa-x-twitter"></i></a>
+                <a href="#" class="share-btn facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="share-btn whatsapp"><i class="fab fa-whatsapp"></i></a>
+                <a href="#" class="share-btn linkedin"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#" class="share-btn email"><i class="fas fa-envelope"></i></a>
+            </div>
+            <button class="mobile-menu-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul class="nav-menu">
+                <li><a href="index.html"><i class="fas fa-home"></i> Accueil</a></li>
+                <li class="has-submenu">
+                    <a href="comite-editorial.html"><i class="fas fa-users"></i> Comité éditorial <i class="fas fa-chevron-down"></i></a>
+                    <ul class="submenu">
+                        <li><a href="comite-editorial.html#redacteur-chef">Rédacteur en chef</a></li>
+                        <li><a href="comite-editorial.html#comite-redaction">Comité de rédaction</a></li>
+                        <li><a href="comite-editorial.html#comite-scientifique">Comité scientifique</a></li>
+                    </ul>
+                </li>
+                <li class="has-submenu active">
+                    <a href="publications.html"><i class="fas fa-book-open"></i> Publications <i class="fas fa-chevron-down"></i></a>
+                    <ul class="submenu">
+                        <li><a href="volumes.html">Volumes</a></li>
+                        <li><a href="publications.html">Publications</a></li>
+                    </ul>
+                </li>
+                <li class="has-submenu">
+                    <a href="auteurs.html"><i class="fas fa-pen-fancy"></i> Auteurs <i class="fas fa-chevron-down"></i></a>
+                    <ul class="submenu">
+                        <li><a href="auteurs.html#instructions">Instructions aux auteurs</a></li>
+                        <li><a href="auteurs.html#modeles">Modèles d'article</a></li>
+                        <li><a href="auteurs.html#ethique">Éthique de publication</a></li>
+                        <li><a href="author-guidelines.html">Author guidelines</a></li>
+                        <li><a href="soumission.html">Soumettre un article</a></li>
+                    </ul>
+                </li>
+                <li class="has-submenu">
+                    <a href="evaluateurs.html"><i class="fas fa-clipboard-check"></i> Évaluateurs <i class="fas fa-chevron-down"></i></a>
+                    <ul class="submenu">
+                        <li><a href="evaluateurs.html">Aux évaluateurs</a></li>
+                        <li><a href="reviewer-guidelines.html">Reviewer Guidelines</a></li>
+                        
+                    </ul>
+                </li>
+                <li><a href="soumission.html"><i class="fas fa-upload"></i> Soumission</a></li>
+                <li><a href="contacts.html"><i class="fas fa-envelope"></i> Contacts</a></li>
+                <li class="has-submenu">
+                    <a href="search-results.html"><i class="fas fa-search"></i> </a>
+                    <ul class="submenu">
+                        
+                        <div class="search-bar">
+                            <div class="container">
+                                <form id="search-form">
+                                    <input type="text" placeholder="Rechercher..." name="search">
+                                    <button type="submit">Go</button>
+                                </form>
+                            </div>
+                        </div>
+                        
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Search Results Header -->
+    <div class="search-results-header">
+        <div class="container">
+            <h2>Résultats de recherche pour <span class="search-term" id="search-query">...</span></h2>
+            <div class="search-meta">
+                <span>Résultats trouvés:</span> <span class="search-count" id="results-count">0</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <div class="content-wrapper">
+                <!-- Main Column -->
+                <div class="main-column">
+                    <!-- Search Results Container -->
+                    <div class="search-results-container">
+                        <div class="search-results-body">
+                            <!-- Loading Indicator (shown initially) -->
+                            <div class="search-loading" id="search-loading">
+                                <div class="loading-spinner"></div>
+                                <p>Recherche en cours...</p>
+                            </div>
+                            
+                            <!-- Results will be populated by JavaScript -->
+                            <div id="search-results" style="display: none;"></div>
+                        </div>
+                    </div>
+                    
+                </div>
+                
+                
+                <!-- Sidebar -->
+                <aside class="sidebar search-sidebar">
+                    <!-- Filter Options -->
+                    <div class="sidebar-about">
+                        <h3>Filtrer les résultats</h3>
+                        
+                        <div class="filter-section">
+                            <h4>Type d'article</h4>
+                            <div class="filter-options">
+                                <div class="filter-option">
+                                    <input type="checkbox" id="type-all" name="type" value="all" checked>
+                                    <label for="type-all">Tous les types</label>
+                                </div>
+                                <div class="filter-option">
+                                    <input type="checkbox" id="type-original" name="type" value="original">
+                                    <label for="type-original">Article original <span class="filter-count">(3560)</span></label>
+                                </div>
+                                <div class="filter-option">
+                                    <input type="checkbox" id="type-review" name="type" value="review">
+                                    <label for="type-review">Revue <span class="filter-count">(1872)</span></label>
+                                </div>
+                                <div class="filter-option">
+                                    <input type="checkbox" id="type-case" name="type" value="case">
+                                    <label for="type-case">Rapport de cas <span class="filter-count">(3149)</span></label>
+                                </div>
+                                <div class="filter-option">
+                                    <input type="checkbox" id="type-editorial" name="type" value="editorial">
+                                    <label for="type-editorial">Éditorial <span class="filter-count">(573)</span></label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="filter-section">
+                            <h4>Date de publication</h4>
+                            <div class="filter-options">
+                                <div class="filter-option">
+                                    <input type="radio" id="date-all" name="date" value="all" checked>
+                                    <label for="date-all">Toutes les dates</label>
+                                </div>
+                                <div class="filter-option">
+                                    <input type="radio" id="date-year" name="date" value="year">
+                                    <label for="date-year">Dernière année</label>
+                                </div>
+                                <div class="filter-option">
+                                    <input type="radio" id="date-5years" name="date" value="5years">
+                                    <label for="date-5years">5 dernières années</label>
+                                </div>
+                                <div class="filter-option">
+                                    <input type="radio" id="date-10years" name="date" value="10years">
+                                    <label for="date-10years">10 dernières années</label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="filter-section">
+                            <h4>Spécialité</h4>
+                            <div class="filter-options">
+                                <div class="filter-option">
+                                    <input type="checkbox" id="specialty-all" name="specialty" value="all" checked>
+                                    <label for="specialty-all">Toutes les spécialités</label>
+                                </div>
+                                <div class="filter-option">
+                                    <input type="checkbox" id="specialty-infectiology" name="specialty" value="infectiology">
+                                    <label for="specialty-infectiology">Infectiologie</label>
+                                </div>
+                                <div class="filter-option">
+                                    <input type="checkbox" id="specialty-cardiology" name="specialty" value="cardiology">
+                                    <label for="specialty-cardiology">Cardiologie</label>
+                                </div>
+                                <div class="filter-option">
+                                    <input type="checkbox" id="specialty-neurology" name="specialty" value="neurology">
+                                    <label for="specialty-neurology">Neurologie</label>
+                                </div>
+                                <div class="filter-option">
+                                    <input type="checkbox" id="specialty-pediatrics" name="specialty" value="pediatrics">
+                                    <label for="specialty-pediatrics">Pédiatrie</label>
+                                </div>
+                                <div class="filter-option">
+                                    <input type="checkbox" id="specialty-surgery" name="specialty" value="surgery">
+                                    <label for="specialty-surgery">Chirurgie</label>
+                                </div>
+                                <div class="filter-option">
+                                    <input type="checkbox" id="specialty-public-health" name="specialty" value="public-health">
+                                    <label for="specialty-public-health">Santé publique</label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <button class="btn-filter">Appliquer les filtres</button>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </main>
+    <div class="licensee-box">
+        <img src="https://licensebuttons.net/l/by/4.0/88x31.png" alt="Creative Commons License" class="licensee-logo">
+        Cette œuvre est sous <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank">Licence Creative Commons Internationale Attribution 4.0</a>.
+    </div>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="footer-top">
+            <div class="container">
+                <div class="footer-columns">
+                    <div class="footer-column">
+                        <h3>À propos de la RMU</h3>
+                        <p>La Revue Médicale de l'Uélé est une publication scientifique dédiée à la recherche médicale en RDC et en Afrique centrale.</p>
+                        <div class="footer-logo">
+                            <img src="images/logo-RMU.png" alt="RMU Logo">
+                        </div>
+                    </div>
+                    <div class="footer-column">
+                        <h3>Liens rapides</h3>
+                        <ul>
+                            <li><a href="index.html">Accueil</a></li>
+                            <li><a href="publications.html#recent">Articles récents</a></li>
+                            <li><a href="publications.html#archives">Archives</a></li>
+                            <li><a href="soumission.html">Soumettre un article</a></li>
+                            <li><a href="auteurs.html#instructions">Instructions aux auteurs</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h3>Newsletter</h3>
+                        <p>Inscrivez-vous pour recevoir les dernières publications et actualités de la RMU.</p>
+                        <form class="newsletter-form">
+                            <input type="email" placeholder="Votre adresse email" required>
+                            <button type="submit" class="btn-subscribe">S'inscrire</button>
+                        </form>
+                    </div>
+                    <div class="footer-column">
+                        <h3>Contact</h3>
+                        <ul class="contact-info">
+                            <li><i class="fas fa-map-marker-alt"></i> Université de l'Uélé, RDC</li>
+                            <li><i class="fas fa-envelope"></i> <a href="mailto:contact@rmu.org">contact@rmu.org</a></li>
+                            <li><i class="fas fa-phone"></i> +243 81 234 5678</li>
+                        </ul>
+                        <div class="social-links">
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; 2025 Revue Médicale de l'Uélé. Tous droits réservés.</p>
+                <ul class="footer-links">
+                    <li><a href="privacy.html">Politique de confidentialité</a></li>
+                    <li><a href="terms.html">Conditions d'utilisation</a></li>
+                    <li><a href="cookies.html">Politique des cookies</a></li>
+                    <li><a href="">Powered by Dr. Mutanda DB</a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/navigation.js"></script>
+    <script src="js/search.js"></script>
+    <script src="js/search-results.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Simulate loading results
+            setTimeout(function() {
+                document.getElementById('search-loading').style.display = 'none';
+                document.getElementById('search-results').style.display = 'block';
+            }, 1000);
+            
+            // Handle filter checkbox behavior
+            const typeAll = document.getElementById('type-all');
+            const typeCheckboxes = document.querySelectorAll('input[name="type"]:not(#type-all)');
+            
+            // When "All types" is checked, uncheck others
+            if (typeAll) {
+                typeAll.addEventListener('change', function() {
+                    if (this.checked) {
+                        typeCheckboxes.forEach(checkbox => {
+                            checkbox.checked = false;
+                        });
+                    }
+                });
+            }
+            
+            // When any other type is checked, uncheck "All types"
+            typeCheckboxes.forEach(checkbox => {
+                checkbox.addEventListener('change', function() {
+                    if (this.checked && typeAll.checked) {
+                        typeAll.checked = false;
+                    }
+                    
+                    // If no checkboxes are checked, check "All types"
+                    let anyChecked = false;
+                    typeCheckboxes.forEach(cb => {
+                        if (cb.checked) anyChecked = true;
+                    });
+                    
+                    if (!anyChecked) {
+                        typeAll.checked = true;
+                    }
+                });
+            });
+            
+            // Repeat similar logic for specialty filters
+            const specialtyAll = document.getElementById('specialty-all');
+            const specialtyCheckboxes = document.querySelectorAll('input[name="specialty"]:not(#specialty-all)');
+            
+            if (specialtyAll) {
+                specialtyAll.addEventListener('change', function() {
+                    if (this.checked) {
+                        specialtyCheckboxes.forEach(checkbox => {
+                            checkbox.checked = false;
+                        });
+                    }
+                });
+            }
+            
+            specialtyCheckboxes.forEach(checkbox => {
+                checkbox.addEventListener('change', function() {
+                    if (this.checked && specialtyAll.checked) {
+                        specialtyAll.checked = false;
+                    }
+                    
+                    let anyChecked = false;
+                    specialtyCheckboxes.forEach(cb => {
+                        if (cb.checked) anyChecked = true;
+                    });
+                    
+                    if (!anyChecked) {
+                        specialtyAll.checked = true;
+                    }
+                });
+            });
+            
+            // Apply filters button
+            const btnFilter = document.querySelector('.btn-filter');
+            if (btnFilter) {
+                btnFilter.addEventListener('click', function() {
+                    // Simulate filter application
+                    document.getElementById('search-results').style.display = 'none';
+                    document.getElementById('search-loading').style.display = 'block';
+                    
+                    setTimeout(function() {
+                        document.getElementById('search-loading').style.display = 'none';
+                        document.getElementById('search-results').style.display = 'block';
+                    }, 800);
+                });
+            }
+        });
+    </script>
+     <style>
+        /* Licence créative */
+        .licensee-box {
+   background-color: #eef5e1;
+   border: 1px solid #aaa;
+   padding: 5px 10px;
+   font-family: Arial, sans-serif;
+   font-size: 14px;
+   display: flex; /* Aligne logo + texte sur la même ligne */
+   align-items: center; /* Centre verticalement */
+   
+   width: 44%;
+   margin-left: 260px;
+   gap: 10px; /* Espace entre logo et texte */
+   flex-wrap: nowrap; /* Évite que le texte passe en dessous */
+}
+
+.licensee-box a {
+   color: #000;
+   text-decoration: none;
+   font-weight: bold;
+}
+
+.licensee-box a:hover {
+   text-decoration: underline;
+}
+
+.licensee-logo {
+   width: 88px;
+   height: 31px;
+}
+
+   </style>
+</body>
+</html>

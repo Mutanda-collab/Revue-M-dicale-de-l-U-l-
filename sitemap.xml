@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+    <url>
+        <loc>https://revuemedicale-uele.rf.gd/</loc>
+        <priority>1.0</priority>
+    </url>
+    <url>
+        <loc>https://revuemedicale-uele.rf.gd/index.html</loc>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://revuemedicale-uele.rf.gd/auteurs.html</loc>
+        <priority>0.8</priority>
+    </url>
+     <url>
+        <loc>https://revuemedicale-uele.rf.gd/author-guidelines.html</loc>
+        <priority>0.8</priority>
+    </url>
+     <url>
+        <loc>https://revuemedicale-uele.rf.gd/comite-editorial.html</loc>
+        <priority>0.8</priority>
+    </url>
+     <url>
+        <loc>https://revuemedicale-uele.rf.gd/contacts.html</loc>
+        <priority>0.8</priority>
+    </url>
+     <url>
+        <loc>https://revuemedicale-uele.rf.gd/login.html</loc>
+        <priority>0.8</priority>
+    </url>
+     <url>
+        <loc>https://revuemedicale-uele.rf.gd/publications.html</loc>
+        <priority>0.8</priority>
+    </url>
+     <url>
+        <loc>https://revuemedicale-uele.rf.gd/register.html</loc>
+        <priority>0.8</priority>
+    </url>
+     <url>
+        <loc>https://revuemedicale-uele.rf.gd/reviewer-guidelines.html</loc>
+        <priority>0.8</priority>
+    </url>
+     <url>
+        <loc>https://revuemedicale-uele.rf.gd/search-results.html</loc>
+        <priority>0.8</priority>
+    </url>
+     <url>
+        <loc>https://revuemedicale-uele.rf.gd/soumission.html</loc>
+        <priority>0.8</priority>
+    </url>
+     <url>
+        <loc>https://revuemedicale-uele.rf.gd/volumes.html</loc>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://revuemedicale-uele.rf.gd/aspects_epidemiologiques-et-histopathologiques-des tumeurs-du-systeme_nerveux_central_aux_cliniques_universitaires_de_Kinshasa.html</loc>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://revuemedicale-uele.rf.gd/evaluateurs.html</loc>
+        <priority>0.8</priority>
+    </url>
+
+    <!-- Ajoute ici toutes les autres pages de ton site -->
+</urlset>

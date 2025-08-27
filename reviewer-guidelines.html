@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reviewer Guidelines - Revue Médicale de l'Uélé</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="icon" type="img/x-icon" href="images/apple-touch-icon.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        .instructions-section {
+            padding: var(--space-lg) 0;
+        }
+        
+        .instructions-card {
+            background-color: var(--white);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm);
+            overflow: hidden;
+            margin-bottom: var(--space-xl);
+        }
+        
+        .instructions-header {
+            background-color: var(--primary-light);
+            padding: var(--space-md);
+            border-bottom: 3px solid var(--primary);
+        }
+        
+        .instructions-header h2 {
+            margin: 0;
+            color: var(--primary-dark);
+            font-size: 1.5rem;
+        }
+        
+        .instructions-body {
+            padding: var(--space-lg);
+        }
+        
+        .instructions-body h3 {
+            color: var(--primary-dark);
+            border-bottom: 1px solid var(--gray-200);
+            padding-bottom: var(--space-xs);
+            margin-top: var(--space-lg);
+            margin-bottom: var(--space-md);
+        }
+        
+        .instructions-body h3:first-child {
+            margin-top: 0;
+        }
+        
+        .instructions-body p {
+            margin-bottom: var(--space-md);
+            line-height: 1.7;
+        }
+        
+        .instructions-body ul, .instructions-body ol {
+            margin-bottom: var(--space-md);
+            padding-left: var(--space-xl);
+        }
+        
+        .instructions-body ul li, .instructions-body ol li {
+            margin-bottom: var(--space-sm);
+            line-height: 1.7;
+        }
+        
+        .instructions-body ul {
+            list-style-type: disc;
+        }
+        
+        .instructions-body ol {
+            list-style-type: decimal;
+        }
+        
+        .instructions-body a {
+            color: var(--primary);
+            font-weight: 500;
+        }
+        
+        .instructions-body a:hover {
+            text-decoration: underline;
+        }
+        
+        .template-card {
+            background-color: var(--gray-100);
+            border: 1px solid var(--gray-200);
+            border-radius: var(--radius-sm);
+            padding: var(--space-md);
+            margin-bottom: var(--space-md);
+            display: flex;
+            align-items: center;
+            transition: background-color var(--transition-fast);
+        }
+        
+        .template-card:hover {
+            background-color: var(--primary-light);
+        }
+        
+        .template-icon {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-right: var(--space-md);
+        }
+        
+        .template-info h4 {
+            margin: 0 0 var(--space-xs);
+            color: var(--gray-800);
+        }
+        
+        .template-info p {
+            margin: 0 0 var(--space-sm);
+            font-size: 0.9rem;
+            color: var(--gray-700);
+        }
+        
+        .template-links a {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-xs);
+            font-size: 0.85rem;
+            margin-right: var(--space-md);
+        }
+        
+        .note-box {
+            background-color: var(--primary-light);
+            border-left: 4px solid var(--primary);
+            padding: var(--space-md);
+            margin: var(--space-lg) 0;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+        
+        .note-box h4 {
+            margin-top: 0;
+            color: var(--primary-dark);
+        }
+        
+        .note-box p:last-child {
+            margin-bottom: 0;
+        }
+        
+        @media (max-width: 768px) {
+            .instructions-body {
+                padding: var(--space-md);
+            }
+            
+            .template-card {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .template-icon {
+                margin-right: 0;
+                margin-bottom: var(--space-sm);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Banner -->
+    <div class="top-banner">
+        <div class="container">
+            <div class="top-banner-content">
+                <div class="banner-dots"></div>
+                <div class="advertise">Advertise with the RMU</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Search Bar -->
+    <div class="search-bar">
+        <div class="container">
+            <form id="search-form">
+                <input type="text" placeholder="Rechercher..." name="search">
+                <button type="submit">Go</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Logo and Auth -->
+    <div class="site-header">
+        <div class="container">
+            <div class="logo-container">
+                <img src="images/logo-RMU.png" alt="Revue Médicale de l'Uélé Logo">
+                <div class="site-title">
+                    <h1></h1>
+                </div>
+            </div>
+            <div class="auth-links">
+                <a href="login.html" class="auth-link"><i class="fas fa-sign-in-alt"></i> CONNEXION</a>
+                <a href="register.html" class="auth-link"><i class="fas fa-user-plus"></i> S'INSCRIRE</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Navigation -->
+    <nav class="main-nav">
+        <div class="container">
+            <!-- Social Share Bar -->
+            <div class="social-share-bar">
+                <a href="#" class="share-btn twitter"><i class="fab fa-x-twitter"></i></a>
+                <a href="#" class="share-btn facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="share-btn whatsapp"><i class="fab fa-whatsapp"></i></a>
+                <a href="#" class="share-btn linkedin"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#" class="share-btn email"><i class="fas fa-envelope"></i></a>
+            </div>
+            <button class="mobile-menu-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul class="nav-menu">
+                <li><a href="index.html"><i class="fas fa-home"></i> Accueil</a></li>
+                <li class="has-submenu">
+                    <a href="comite-editorial.html"><i class="fas fa-users"></i> Comité éditorial <i class="fas fa-chevron-down"></i></a>
+                    <ul class="submenu">
+                        <li><a href="comite-editorial.html#redacteur-chef">Rédacteur en chef</a></li>
+                        <li><a href="comite-editorial.html#comite-redaction">Comité de rédaction</a></li>
+                        <li><a href="comite-editorial.html#comite-scientifique">Comité scientifique</a></li>
+                    </ul>
+                </li>
+                <li class="has-submenu">
+                    <a href="publications.html"><i class="fas fa-book-open"></i> Publications <i class="fas fa-chevron-down"></i></a>
+                    <ul class="submenu">
+                        <li><a href="volumes.html">Volumes</a></li>
+                        <li><a href="publications.html">Publications</a></li>
+                    </ul>
+                </li>
+                <li class="has-submenu">
+                    <a href="auteurs.html"><i class="fas fa-pen-fancy"></i> Auteurs <i class="fas fa-chevron-down"></i></a>
+                    <ul class="submenu">
+                        <li><a href="auteurs.html#instructions">Instructions aux auteurs</a></li>
+                        <li><a href="auteurs.html#modeles">Modèles d'article</a></li>
+                        <li><a href="auteurs.html#ethique">Éthique de publication</a></li>
+                        <li><a href="author-guidelines.html">Author guidelines</a></li>
+                        <li><a href="soumission.html">Soumettre un article</a></li>
+                    </ul>
+                </li>
+                <li class="has-submenu active">
+                    <a href="evaluateurs.html"><i class="fas fa-clipboard-check"></i> Évaluateurs <i class="fas fa-chevron-down"></i></a>
+                    <ul class="submenu">
+                        <li><a href="evaluateurs.html">Aux évaluateurs</a></li>
+                        <li><a href="reviewer-guidelines.html">Reviewer Guidelines</a></li>
+                        
+                    </ul>
+                </li>
+                <li><a href="soumission.html"><i class="fas fa-upload"></i> Soumission</a></li>
+                <li><a href="contacts.html"><i class="fas fa-envelope"></i> Contacts</a></li>
+                <li class="has-submenu">
+                    <a href="search-results.html"><i class="fas fa-search"></i> </a>
+                    <ul class="submenu">
+                        
+                        <div class="search-bar">
+                            <div class="container">
+                                <form id="search-form">
+                                    <input type="text" placeholder="Rechercher..." name="search">
+                                    <button type="submit">Go</button>
+                                </form>
+                            </div>
+                        </div>
+                        
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Title -->
+    <div class="page-title">
+        <div class="container">
+            <h1>TO THE REVIEWERS</h1>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <div class="content-wrapper">
+                <!-- Main Column -->
+                <div class="main-column">
+                    
+                            
+                    
+                    <!-- Ethics Section -->
+                    <section id="ethique" class="instructions-section">
+                        <div class="instructions-card">
+                            <div class="instructions-header">
+                                <h2>GUIDELINES FOR REVIEWERS</h2>
+                            </div>
+                            
+                            <div class="instructions-body">
+                                <p style="font-style: normal; text-align: justify;">
+                                    The evaluation of manuscripts submitted to the <strong>Revue Médicale de l’Uélé</strong> must be carried out with rigor, impartiality, and independence, in compliance with confidentiality rules and transparency obligations regarding conflicts of interest.
+                                </p>
+                            
+                                <p style="font-style: normal; text-align: justify;">
+                                    Upon receipt and processing of submissions, the technical administrator ensures that the documents submitted by the authors comply with the technical standards set by the journal. Once this verification is complete, the file is forwarded to the Editor-in-Chief. The Editor-in-Chief then appoints an associate editor, selected from the Editorial Board based on their expertise in the relevant subject area. The associate editor then selects reviewers—whether members of the reading committee or external experts—to analyze the article and submit their report within 3 weeks. Based on the received reviews, the associate editor makes a recommendation to the Editor-in-Chief, who makes the final decision:
+                                </p>
+                            
+                                <ul>
+                                    <li>Acceptance (with or without minor revisions)</li>
+                                    <li>Request for major revisions</li>
+                                    <li>Rejection of the manuscript</li>
+                                </ul>
+                            
+                                <p>This evaluation process follows the double-blind principle: the identities of both authors and reviewers are not disclosed.</p>
+                            
+                                <p>The reviewer is invited to comment on two main aspects:</p>
+                                <ul>
+                                    <li>The originality and scientific rigor of the article</li>
+                                    <li>The interest the article may generate among the journal’s readership</li>
+                                </ul><br>
+                            
+                                <p>Before beginning their review, experts should consult the RMU’s author guidelines, as authors have structured their manuscripts according to these recommendations.</p><br>
+                            
+                                <p>The review report, written in a respectful and professional tone, should ideally be submitted within 3 weeks. It will generally consist of four parts:</p>
+                                <ul>
+                                    <li><strong>A brief summary of the article</strong> (2 to 4 sentences)</li>
+                                    <li>
+                                        <strong>General comments</strong>, addressing both form (spelling, syntax, style, text length) and content.<br>
+                                        The reviewer should assess the relevance of the topic, the interest of the manuscript to the readership, and any potential weaknesses, whether major or minor. To structure these comments, the reviewer may be guided by the following questions:
+                                        <ul>
+                                            <li>Is the scientific content rigorous and relevant?</li>
+                                            <li>Does the article bring something new and useful?</li>
+                                            <li>Is the text too long? Can it be shortened without losing clarity?</li>
+                                            <li>Is the content accessible to both specialists and non-expert readers?</li>
+                                        </ul>
+                                    </li>
+                                    <li>
+                                        <strong>A final recommendation</strong>, choosing from the following options:
+                                        <ul>
+                                            <li>Acceptance without revision</li>
+                                            <li>Acceptance with minor revisions</li>
+                                            <li>Major revision with re-evaluation</li>
+                                            <li>Rejection</li>
+                                        </ul>
+                                    </li>
+                                    <li>
+                                        <strong>Specific comments</strong>, intended directly for the authors, in the form of questions, suggestions, or clarifications.<br>
+                                        The reviewer should strive to formulate their comments clearly and precisely to facilitate the authors' understanding and implementation of the recommendations.
+                                    </li>
+                                </ul>
+                            
+                            
+                            </div>
+                        </div>
+                        
+                    </section>
+                    <div class="licensee-box">
+                        <img src="https://licensebuttons.net/l/by/4.0/88x31.png" alt="Creative Commons License" class="licensee-logo">
+                        Cette œuvre est sous <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank">Licence Creative Commons Internationale Attribution 4.0</a>.
+                    </div>
+                </div>
+                
+                <!-- Sidebar -->
+                <aside class="sidebar">
+                    <div class="sidebar-about">
+                        <h3>À propos des soumissions</h3>
+                        <p>La Revue Médicale de l'Uélé accepte des soumissions dans tous les domaines de la médecine et des sciences biomédicales, avec un intérêt particulier pour les recherches pertinentes pour la santé en Afrique.</p>
+                    </div>
+                    
+                    <div class="useful-links">
+                        <h3>Useful links</h3>
+                        <ul>
+                            <li><a href="soumission.html"><i class="fas fa-file-upload"></i> Submit an Article</a></li>
+                            <li><a href="publications.html"><i class="fas fa-book-reader"></i> View Our Publications</a></li>
+                            <li><a href="evaluateurs.html"><i class="fas fa-user-check"></i> Reviewer Guidelines</a></li>
+                            <li><a href="faq.html"><i class="fas fa-question-circle"></i> Frequently Asked Questions</a></li>
+                            <li><a href="contacts.html"><i class="fas fa-envelope"></i> Contact the Editorial Team</a></li>
+
+                        </ul>
+                    </div>
+                    
+                    <div class="current-volume">
+                        <h3>Volume 50 (Jan - Apr 2025)</h3>
+                        <div class="volume-cover">
+                            <img src="images/current-cover.jpg" alt="Volume 50 Cover">
+                        </div>
+                        <div class="cover-links">
+                            <a href="images/current-cover.jpg">This cover image JPEG</a> | 
+                            <a href="volumes/50/cover.pdf">PDF</a>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="footer-top">
+            <div class="container">
+                <div class="footer-columns">
+                    <div class="footer-column">
+                        <h3>À propos de la RMU</h3>
+                        <p>La Revue Médicale de l'Uélé est une publication scientifique dédiée à la recherche médicale en RDC et en Afrique centrale.</p>
+                        <div class="footer-logo">
+                            <img src="images/logo-RMU.png" alt="RMU Logo">
+                        </div>
+                    </div>
+                    <div class="footer-column">
+                        <h3>Liens rapides</h3>
+                        <ul>
+                            <li><a href="index.html">Accueil</a></li>
+                            <li><a href="publications.html#recent">Articles récents</a></li>
+                            <li><a href="publications.html#archives">Archives</a></li>
+                            <li><a href="soumission.html">Soumettre un article</a></li>
+                            <li><a href="auteurs.html#instructions">Instructions aux auteurs</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h3>Newsletter</h3>
+                        <p>Inscrivez-vous pour recevoir les dernières publications et actualités de la RMU.</p>
+                        <form class="newsletter-form">
+                            <input type="email" placeholder="Votre adresse email" required>
+                            <button type="submit" class="btn-subscribe">S'inscrire</button>
+                        </form>
+                    </div>
+                    <div class="footer-column">
+                        <h3>Contact</h3>
+                        <ul class="contact-info">
+                            <li><i class="fas fa-map-marker-alt"></i> Université de l'Uélé, RDC</li>
+                            <li><i class="fas fa-envelope"></i> <a href="mailto:contact@rmu.org">contact@rmu.org</a></li>
+                            <li><i class="fas fa-phone"></i> +243 81 234 5678</li>
+                        </ul>
+                        <div class="social-links">
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; 2025 Revue Médicale de l'Uélé. Tous droits réservés.</p>
+                <ul class="footer-links">
+                    <li><a href="privacy.html">Politique de confidentialité</a></li>
+                    <li><a href="terms.html">Conditions d'utilisation</a></li>
+                    <li><a href="cookies.html">Politique des cookies</a></li>
+                    <li><a href="">Powered by Dr. Mutanda DB</a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/navigation.js"></script>
+    <script src="js/search.js"></script>
+    <style>
+         /* Licence créative */
+         .licensee-box {
+    background-color: #eef5e1;
+    border: 1px solid #aaa;
+    padding: 5px 10px;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    display: flex; /* Aligne logo + texte sur la même ligne */
+    align-items: center; /* Centre verticalement */
+    max-width: 1500px !important;
+    width: 95%;
+    margin-left: 19px;
+    gap: 10px; /* Espace entre logo et texte */
+    flex-wrap: nowrap; /* Évite que le texte passe en dessous */
+}
+
+.licensee-box a {
+    color: #000;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.licensee-box a:hover {
+    text-decoration: underline;
+}
+
+.licensee-logo {
+    width: 88px;
+    height: 31px;
+}
+
+    </style>
+</body>
+</html>

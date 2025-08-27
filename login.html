@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connexion - Revue Médicale de l'Uélé</title>
+    <link rel="icon" type="img/x-icon" href="images/apple-touch-icon.png">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        .auth-container {
+            max-width: 500px;
+            margin: 0 auto;
+            padding: var(--space-xl) var(--space-md);
+        }
+        
+        .auth-card {
+            background-color: var(--white);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-md);
+            overflow: hidden;
+        }
+        
+        .auth-header {
+            background-color: var(--primary);
+            color: var(--white);
+            padding: var(--space-lg);
+            text-align: center;
+        }
+        
+        .auth-header h2 {
+            margin: 0;
+            font-size: 1.5rem;
+            color: var(--white);
+        }
+        
+        .auth-body {
+            padding: var(--space-xl);
+        }
+        
+        .form-group {
+            margin-bottom: var(--space-lg);
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: var(--space-xs);
+            font-weight: 500;
+            color: var(--gray-700);
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: var(--space-sm) var(--space-md);
+            border: 1px solid var(--gray-300);
+            border-radius: var(--radius-sm);
+            font-size: 1rem;
+            transition: border-color var(--transition-fast);
+        }
+        
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(0, 120, 182, 0.1);
+        }
+        
+        .form-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: var(--space-md);
+            margin-top: var(--space-lg);
+        }
+        
+        .remember-me {
+            display: flex;
+            align-items: center;
+            gap: var(--space-xs);
+        }
+        
+        .btn-login {
+            background-color: var(--primary);
+            color: var(--white);
+            border: none;
+            padding: var(--space-sm) var(--space-xl);
+            border-radius: var(--radius-sm);
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color var(--transition-fast);
+        }
+        
+        .btn-login:hover {
+            background-color: var(--primary-dark);
+        }
+        
+        .auth-footer {
+            text-align: center;
+            padding: 0 var(--space-xl) var(--space-xl);
+            border-top: 1px solid var(--gray-200);
+            padding-top: var(--space-md);
+        }
+        
+        .auth-footer p {
+            margin-bottom: var(--space-sm);
+            font-size: 0.9rem;
+        }
+        
+        .forgot-password {
+            display: block;
+            text-align: right;
+            font-size: 0.9rem;
+            color: var(--primary);
+            margin-top: var(--space-xs);
+        }
+        
+        .forgot-password:hover {
+            text-decoration: underline;
+        }
+        
+        .error-message {
+            background-color: rgba(231, 76, 60, 0.1);
+            border-left: 4px solid var(--danger);
+            color: var(--danger);
+            padding: var(--space-sm) var(--space-md);
+            margin-bottom: var(--space-md);
+            font-size: 0.9rem;
+            display: none;
+        }
+        
+        @media (max-width: 576px) {
+            .auth-body {
+                padding: var(--space-md);
+            }
+            
+            .form-actions {
+                flex-direction: column;
+                gap: var(--space-md);
+            }
+            
+            .btn-login {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Banner -->
+    <div class="top-banner">
+        <div class="container">
+            <div class="top-banner-content">
+                <div class="banner-dots"></div>
+                <div class="advertise">Advertise with the RMU</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Logo and Auth -->
+    <div class="site-header">
+        <div class="container">
+            <div class="logo-container">
+                <a href="index.html">
+                    <img src="images/logo-RMU.png" alt="Revue Médicale de l'Uélé Logo">
+                </a>
+                <div class="site-title">
+                    <h1><a href="index.html" style="color: var(--primary-dark); text-decoration: none;"></a></h1>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="auth-container">
+            <!-- Social Share Bar -->
+            <div class="social-share-bar">
+                <a href="#" class="share-btn twitter"><i class="fab fa-x-twitter"></i></a>
+                <a href="#" class="share-btn facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="share-btn whatsapp"><i class="fab fa-whatsapp"></i></a>
+                <a href="#" class="share-btn linkedin"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#" class="share-btn email"><i class="fas fa-envelope"></i></a>
+            </div>
+            <div class="auth-card">
+                <div class="auth-header">
+                    <h2><i class="fas fa-sign-in-alt"></i> Connexion</h2>
+                </div>
+                <div class="auth-body">
+                    <div class="error-message" id="error-message">
+                        Identifiants incorrects. Veuillez vérifier votre email et mot de passe.
+                    </div>
+                    
+                    <form id="login-form">
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="password">Mot de passe</label>
+                            <input type="password" id="password" name="password" required>
+                            <a href="forgot-password.html" class="forgot-password">Mot de passe oublié?</a>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <div class="remember-me">
+                                <input type="checkbox" id="remember" name="remember">
+                                <label for="remember">Se souvenir de moi</label>
+                            </div>
+                            
+                            <button type="submit" class="btn-login">Se connecter</button>
+                        </div>
+                    </form>
+                </div>
+                <div class="auth-footer">
+                    <p>Vous n'avez pas de compte?</p>
+                    <a href="register.html" class="btn-secondary">Créer un compte</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; 2025 Revue Médicale de l'Uélé. Tous droits réservés.</p>
+                <ul class="footer-links">
+                    <li><a href="privacy.html">Politique de confidentialité</a></li>
+                    <li><a href="terms.html">Conditions d'utilisation</a></li>
+                    <li><a href="cookies.html">Politique des cookies</a></li>
+                    <li><a href="">Powered by Dr. Mutanda DB</a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const loginForm = document.getElementById('login-form');
+            const errorMessage = document.getElementById('error-message');
+            
+            if (loginForm) {
+                loginForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    const email = document.getElementById('email').value;
+                    const password = document.getElementById('password').value;
+                    
+                    // Simple validation
+                    if (!email || !password) {
+                        errorMessage.textContent = 'Veuillez remplir tous les champs.';
+                        errorMessage.style.display = 'block';
+                        return;
+                    }
+                    
+                    // Simulate login process
+                    console.log('Tentative de connexion avec:', { email });
+                    
+                    // For demo purposes, we'll simulate a successful login
+                    // In a real app, this would be an API call to authenticate
+                    
+                    // Simulate successful login
+                    if (email && password) {
+                        // Redirect to home page or dashboard
+                        window.location.href = 'index.html';
+                    } else {
+                        // Show error
+                        errorMessage.style.display = 'block';
+                    }
+                });
+            }
+        });
+    </script>
+    <script>
+        // login.js
+document.getElementById("login-form").addEventListener("submit", function(e) {
+    e.preventDefault();
+    localStorage.setItem("connected", "true");
+    window.location.href = "soumission.html";
+});
+
+    </script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            if (localStorage.getItem("connected") === "true") {
+                document.querySelector(".submission-form").style.display = "block";
+                document.querySelector(".login-required-notice").style.display = "none";
+            } else {
+                document.querySelector(".submission-form").style.display = "none";
+                document.querySelector(".login-required-notice").style.display = "block";
+            }
+        });
+    </script>
+    
+</body>
+</html>

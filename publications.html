@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Publications - Revue Médicale de l'Uélé</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="icon" type="img/x-icon" href="images/apple-touch-icon.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        .submission-section {
+            padding: var(--space-lg) 0;
+        }
+        
+        .submission-card {
+            background-color: var(--white);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm);
+            overflow: hidden;
+            margin-bottom: var(--space-xl);
+        }
+        
+        .submission-header {
+            background-color: var(--secondary);
+            padding: var(--space-md);
+            color: var(--white);
+        }
+        
+        .submission-header h2 {
+            margin: 0;
+            color: var(--white);
+            font-size: 1.5rem;
+        }
+        
+        .submission-body {
+            padding: var(--space-lg);
+        }
+        
+        .submission-intro {
+            margin-bottom: var(--space-lg);
+        }
+        
+        .submission-intro p {
+            margin-bottom: var(--space-md);
+            line-height: 1.7;
+        }
+        
+        .submission-steps {
+            margin-bottom: var(--space-lg);
+        }
+        
+        .step-item {
+            display: flex;
+            margin-bottom: var(--space-lg);
+        }
+        
+        .step-number {
+            flex-shrink: 0;
+            width: 40px;
+            height: 40px;
+            background-color: var(--secondary);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            margin-right: var(--space-md);
+        }
+        
+        .step-content h3 {
+            margin-top: 0;
+            margin-bottom: var(--space-sm);
+            color: var(--secondary);
+            font-size: 1.2rem;
+        }
+        
+        .step-content p {
+            margin-bottom: var(--space-sm);
+            line-height: 1.6;
+        }
+        
+        .step-content ul {
+            padding-left: var(--space-lg);
+            margin-bottom: var(--space-md);
+        }
+        
+        .step-content ul li {
+            margin-bottom: var(--space-sm);
+        }
+        
+        .submission-form {
+            background-color: var(--gray-100);
+            padding: var(--space-lg);
+            border-radius: var(--radius-md);
+            margin-bottom: var(--space-lg);
+        }
+        
+        .form-group {
+            margin-bottom: var(--space-md);
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: var(--space-xs);
+            font-weight: 500;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: var(--space-sm);
+            border: 1px solid var(--gray-300);
+            border-radius: var(--radius-sm);
+            font-family: var(--font-primary);
+            font-size: 1rem;
+        }
+        
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        .form-group select {
+            height: 40px;
+        }
+        
+        .file-upload {
+            margin-bottom: var(--space-md);
+        }
+        
+        .file-upload label {
+            display: block;
+            margin-bottom: var(--space-xs);
+            font-weight: 500;
+        }
+        
+        .file-upload-container {
+            border: 2px dashed var(--gray-300);
+            padding: var(--space-lg);
+            border-radius: var(--radius-sm);
+            text-align: center;
+            transition: border-color var(--transition-fast);
+            cursor: pointer;
+            background-color: var(--white);
+        }
+        
+        .file-upload-container:hover {
+            border-color: var(--primary);
+        }
+        
+        .file-upload-icon {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: var(--space-sm);
+        }
+        
+        .file-upload-text {
+            margin-bottom: var(--space-sm);
+        }
+        
+        .file-upload-info {
+            font-size: 0.8rem;
+            color: var(--gray-600);
+        }
+        
+        .file-upload input[type="file"] {
+            display: none;
+        }
+        
+        .form-actions {
+            text-align: center;
+            margin-top: var(--space-lg);
+        }
+        
+        .btn-submit {
+            background-color: var(--secondary);
+            color: var(--white);
+            border: none;
+            padding: var(--space-md) var(--space-xl);
+            border-radius: var(--radius-sm);
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color var(--transition-fast);
+        }
+        
+        .btn-submit:hover {
+            background-color: var(--secondary-light);
+        }
+        
+        .login-required-notice {
+            text-align: center;
+            padding: var(--space-lg);
+            background-color: var(--primary-light);
+            border-radius: var(--radius-md);
+        }
+        
+        .login-required-notice p {
+            margin-bottom: var(--space-md);
+            font-size: 1.1rem;
+            color: var(--gray-800);
+        }
+        
+        .login-actions {
+            display: flex;
+            justify-content: center;
+            gap: var(--space-md);
+        }
+        
+        .review-process {
+            margin-top: var(--space-xl);
+        }
+        
+        .process-steps {
+            display: flex;
+            justify-content: space-between;
+            margin: var(--space-xl) 0;
+            position: relative;
+        }
+        
+        .process-steps::before {
+            content: '';
+            position: absolute;
+            top: 30px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: var(--gray-300);
+            z-index: 1;
+        }
+        
+        .process-step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            flex: 1;
+        }
+        
+        .step-icon {
+            width: 60px;
+            height: 60px;
+            background-color: var(--white);
+            border: 2px solid var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: var(--space-sm);
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+        
+        .step-label {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--gray-700);
+            max-width: 120px;
+        }
+        
+        @media (max-width: 768px) {
+            .process-steps {
+                flex-direction: column;
+                align-items: center;
+                gap: var(--space-lg);
+            }
+            
+            .process-steps::before {
+                width: 2px;
+                height: 100%;
+                top: 0;
+                left: 50%;
+                transform: translateX(-50%);
+            }
+            
+            .process-step {
+                flex-direction: row;
+                text-align: left;
+                width: 100%;
+                gap: var(--space-md);
+            }
+            
+            .step-label {
+                max-width: none;
+            }
+            
+            .submission-body {
+                padding: var(--space-md);
+            }
+        }
+    </style>
+    <style>
+        /* Licence créative */
+        .licensee-box {
+ background-color: #eef5e1;
+ border: 1px solid #aaa;
+ padding: 5px 10px;
+ font-family: Arial, sans-serif;
+ font-size: 14px;
+ display: flex; /* Aligne logo + texte sur la même ligne */
+ align-items: center; /* Centre verticalement */
+ max-width: 1500px !important;
+ width: 95%;
+ margin-left: 19px;
+ gap: 10px; /* Espace entre logo et texte */
+ flex-wrap: nowrap; /* Évite que le texte passe en dessous */
+}
+
+.licensee-box a {
+ color: #000;
+ text-decoration: none;
+ font-weight: bold;
+}
+
+.licensee-box a:hover {
+ text-decoration: underline;
+}
+
+.licensee-logo {
+ width: 88px;
+ height: 31px;
+}
+ </style>
+</head>
+<body>
+    <!-- Top Banner -->
+    <div class="top-banner">
+        <div class="container">
+            <div class="top-banner-content">
+                <div class="banner-dots"></div>
+                <div class="advertise">Advertise with the RMU</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Search Bar -->
+    <div class="search-bar">
+        <div class="container">
+            <form id="search-form">
+                <input type="text" placeholder="Rechercher..." name="search">
+                <button type="submit">Go</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Logo and Auth -->
+    <div class="site-header">
+        <div class="container">
+            <div class="logo-container">
+                <img src="images/logo-RMU.png" alt="Revue Médicale de l'Uélé Logo">
+                <div class="site-title">
+                    <h1></h1>
+                </div>
+            </div>
+            <div class="auth-links">
+                <a href="login.html" class="auth-link"><i class="fas fa-sign-in-alt"></i> CONNEXION</a>
+                <a href="register.html" class="auth-link"><i class="fas fa-user-plus"></i> S'INSCRIRE</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Navigation -->
+    <nav class="main-nav">
+        <div class="container">
+            <!-- Social Share Bar -->
+            <div class="social-share-bar">
+                <a href="#" class="share-btn twitter"><i class="fab fa-x-twitter"></i></a>
+                <a href="#" class="share-btn facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="share-btn whatsapp"><i class="fab fa-whatsapp"></i></a>
+                <a href="#" class="share-btn linkedin"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#" class="share-btn email"><i class="fas fa-envelope"></i></a>
+            </div>
+            <button class="mobile-menu-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul class="nav-menu">
+                <li><a href="index.html"><i class="fas fa-home"></i> Accueil</a></li>
+                <li class="has-submenu">
+                    <a href="comite-editorial.html"><i class="fas fa-users"></i> Comité éditorial <i class="fas fa-chevron-down"></i></a>
+                    <ul class="submenu">
+                        <li><a href="comite-editorial.html#redacteur-chef">Rédacteur en chef</a></li>
+                        <li><a href="comite-editorial.html#comite-redaction">Comité de rédaction</a></li>
+                        <li><a href="comite-editorial.html#comite-scientifique">Comité scientifique</a></li>
+                    </ul>
+                </li>
+                <li class="has-submenu active">
+                    <a href="publications.html"><i class="fas fa-book-open"></i> Publications <i class="fas fa-chevron-down"></i></a>
+                    <ul class="submenu">
+                        <li><a href="volumes.html">Volumes</a></li>
+                        <li><a href="publications.html">Publications</a></li>
+                    </ul>
+                </li>
+                <li class="has-submenu">
+                    <a href="auteurs.html"><i class="fas fa-pen-fancy"></i> Auteurs <i class="fas fa-chevron-down"></i></a>
+                    <ul class="submenu">
+                        <li><a href="auteurs.html#instructions">Instructions aux auteurs</a></li>
+                        <li><a href="auteurs.html#modeles">Modèles d'article</a></li>
+                        <li><a href="auteurs.html#ethique">Éthique de publication</a></li>
+                        <li><a href="author-guidelines.html">Author guidelines</a></li>
+                        <li><a href="soumission.html">Soumettre un article</a></li>
+                    </ul>
+                </li>
+                <li class="has-submenu">
+                    <a href="evaluateurs.html"><i class="fas fa-clipboard-check"></i> Évaluateurs <i class="fas fa-chevron-down"></i></a>
+                    <ul class="submenu">
+                        <li><a href="evaluateurs.html">Aux évaluateurs</a></li>
+                        <li><a href="reviewer-guidelines.html">Reviewer Guidelines</a></li>
+                        
+                    </ul>
+                </li>
+                <li><a href="soumission.html"><i class="fas fa-upload"></i> Soumission</a></li>
+                <li><a href="contacts.html"><i class="fas fa-envelope"></i> Contacts</a></li>
+                <li class="has-submenu">
+                    <a href="search-results.html"><i class="fas fa-search"></i> </a>
+                    <ul class="submenu">
+                        
+                        <div class="search-bar">
+                            <div class="container">
+                                <form id="search-form">
+                                    <input type="text" placeholder="Rechercher..." name="search">
+                                    <button type="submit">Go</button>
+                                </form>
+                            </div>
+                        </div>
+                        
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </nav>
+    <!-- Page Title -->
+    <div class="page-title">
+        <div class="container">
+            <h1>Volume 01, n°001 Juin 2025</h1>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <div class="content-wrapper">
+                <!-- Main Column -->
+                <div class="main-column">
+                    <!-- Submission Section -->
+                    <section class="submission-section">
+                        <div class="submission-card">
+                            <div class="submission-header">
+                                <h2><i class="fas fa-book"></i> Articles originaux</h2>
+                            </div>
+                            <div class="submission-body">
+                                 <!-- Recently Published -->
+                                
+                                    <div class="article-list">
+                                        <article class="list-article">
+                                            <h3><a href="articles/diaphragm-pannus.html">Évaluation comparative des techniques de fixation des fractures de l’humérus : plaque vissée vs enclouage centromédullaire aux Cliniques Universitaires de l’Uélé</a> <span class="article-type">(Article original)</span></h3>
+                                            <p class="article-authors">Nassuru Bala, Mokassa Bakumobatane, Labi Tandro.</p>
+                                            <p class="article-citation">RMU. 01(001). 30 Apr 2025</p>
+                                        </article>
+            
+                                        <article class="list-article">
+                                            <h3><a href="articles/aquaporin-4.html">Péritonite aigue néonatale par perforation anténatale du tube digestif aux Cliniques Universitaires de Kinshasa : rapport de deux cas</a> <span class="article-type">(Case report)</span></h3>
+                                            <p class="article-authors">Jérôme Kano Badhoka, Thérèse Bakabumwa Biselele, Gloire Mbayabo, Théophile Biayi Mbala.</p>
+                                            <p class="article-citation">RMU. 01(001). 30 Mars 2025</p>
+                                        </article>
+            
+                                        <article class="list-article">
+                                            <h3><a href="articles/maternal-outcomes.html">Profil épidémioclinique et prise en charge de l'infertilité féminine dans la ville d'Isiro</a> <span class="article-type">(Article original)</span></h3>
+                                            <p class="article-authors">Jeannine Nadi Aninyesi, Jérome Badhoka Kano, Corneille Muamba Muamba, Sylvie Bilonda Ntumba</p>
+                                            <p class="article-citation">RMU. 01(001). 25 Fev 2025</p>
+                                        </article>
+            
+                                        <article class="list-article">
+                                            <h3><a href="articles/risk-factors.html">Coinfection VIH-tuberculose : aspects épidémiologiques et pronostic aux Cliniques Universitaires de l’Uélé</a> <span class="article-type">(Research)</span></h3>
+                                            <p class="article-authors"> Augustin Lumunde, Angel Zamiati, Amigo Bakili.</p>
+                                            <p class="article-citation">RMU. 01(001). 24 Apr 2025</p>
+                                        </article>
+                                        
+                                    </div>
+                            </div>
+
+                            <div class="submission-header">
+                                <h2><i class="fas fa-book-open"></i> Editorial</h2>
+                            </div>
+                            <div class="submission-body">
+                                 <!-- Recently Published -->
+                                
+                                    <div class="article-list">
+                                        <article class="list-article">
+                                            <h3><a href="articles/mpox-epidemiology.html">Devenir post-opératoire des ostéotomies tibiales hautes pour gonarthroses désaxées et avancées</a> <span class="article-type">(Article original)</span></h3>
+                                            <p class="article-authors">Lucien Namasonji Mokassa, Jean-Marie Mbuyi Mwamba, Jean Baptiste Mputu-Yamba</p>
+                                            <p class="article-citation">RMU. 01(001). 23 Apr 2025</p>
+                                        </article>
+
+                                        <article class="list-article">
+                                            <h3><a href="articles/mpox-epidemiology.html">Devenir post-opératoire des ostéotomies tibiales hautes pour gonarthroses désaxées et avancées</a> <span class="article-type">(Article original)</span></h3>
+                                            <p class="article-authors">Lucien Namasonji Mokassa, Jean-Marie Mbuyi Mwamba, Jean Baptiste Mputu-Yamba</p>
+                                            <p class="article-citation">RMU. 01(001). 23 Apr 2025</p>
+                                        </article>
+
+                                        <article class="list-article">
+                                            <h3><a href="articles/mpox-epidemiology.html">Devenir post-opératoire des ostéotomies tibiales hautes pour gonarthroses désaxées et avancées</a> <span class="article-type">(Article original)</span></h3>
+                                            <p class="article-authors">Lucien Namasonji Mokassa, Jean-Marie Mbuyi Mwamba, Jean Baptiste Mputu-Yamba</p>
+                                            <p class="article-citation">RMU. 01(001). 23 Apr 2025</p>
+                                        </article>
+                                    
+                                    </div>
+                            </div>
+                        </div>
+                    </section>
+                    <div class="licensee-box">
+                        <img src="https://licensebuttons.net/l/by/4.0/88x31.png" alt="Creative Commons License" class="licensee-logo">
+                        Cette œuvre est sous <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank">Licence Creative Commons Internationale Attribution 4.0</a>.
+                    </div>
+                </div>
+                
+                <!-- Sidebar -->
+                <aside class="sidebar">
+                    <div class="sidebar-about">
+                        
+                        <p>La Revue Médicale de l'Uélé publie des articles originaux, des revues systématiques, des rapports de cas et d'autres types d'articles scientifiques dans tous les domaines de la médecine et des sciences biomédicales.</p>
+                    </div>
+                  
+                    
+
+                    <div class="useful-links">
+                        <h3>Liens utiles</h3>
+                        <ul>
+                            <li><a href="auteurs.html#instructions"><i class="fas fa-book-open"></i> Instructions aux auteurs</a></li>
+                            <li><a href="auteurs.html#modeles"><i class="fas fa-file-alt"></i> Modèles d'article</a></li>
+                            <li><a href="auteurs.html#ethique"><i class="fas fa-scale-balanced"></i> Éthique de publication</a></li>
+                            <li><a href="evaluateurs.html"><i class="fas fa-user-check"></i> Guide pour les évaluateurs</a></li>
+                            <li><a href="faq.html"><i class="fas fa-question-circle"></i> Questions fréquemment posées</a></li>
+
+                        </ul>
+                    </div>
+                    
+                    <div class="current-volume">
+                        <h3>Volume 01 (Jan - Apr 2025)</h3>
+                        <div class="volume-cover">
+                            <img src="images/current-cover.jpg" alt="Volume 50 Cover">
+                        </div>
+                        <div class="cover-links">
+                            <a href="images/current-cover.jpg">This cover image JPEG</a> | 
+                            <a href="volumes/50/cover.pdf">PDF</a>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="footer-top">
+            <div class="container">
+                <div class="footer-columns">
+                    <div class="footer-column">
+                        <h3>À propos de la RMU</h3>
+                        <p>La Revue Médicale de l'Uélé est une publication scientifique dédiée à la recherche médicale en RDC et en Afrique centrale.</p>
+                        <div class="footer-logo">
+                            <img src="images/logo-RMU.png" alt="RMU Logo">
+                        </div>
+                    </div>
+                    <div class="footer-column">
+                        <h3>Liens rapides</h3>
+                        <ul>
+                            <li><a href="index.html">Accueil</a></li>
+                            <li><a href="publications.html#recent">Articles récents</a></li>
+                            <li><a href="publications.html#archives">Archives</a></li>
+                            <li><a href="soumission.html">Soumettre un article</a></li>
+                            <li><a href="auteurs.html#instructions">Instructions aux auteurs</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h3>Newsletter</h3>
+                        <p>Inscrivez-vous pour recevoir les dernières publications et actualités de la RMU.</p>
+                        <form class="newsletter-form">
+                            <input type="email" placeholder="Votre adresse email" required>
+                            <button type="submit" class="btn-subscribe">S'inscrire</button>
+                        </form>
+                    </div>
+                    <div class="footer-column">
+                        <h3>Contact</h3>
+                        <ul class="contact-info">
+                            <li><i class="fas fa-map-marker-alt"></i> Université de l'Uélé, RDC</li>
+                            <li><i class="fas fa-envelope"></i> <a href="mailto:contact@rmu.org">contact@rmu.org</a></li>
+                            <li><i class="fas fa-phone"></i> +243 81 234 5678</li>
+                        </ul>
+                        <div class="social-links">
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; 2025 Revue Médicale de l'Uélé. Tous droits réservés.</p>
+                <ul class="footer-links">
+                    <li><a href="privacy.html">Politique de confidentialité</a></li>
+                    <li><a href="terms.html">Conditions d'utilisation</a></li>
+                    <li><a href="cookies.html">Politique des cookies</a></li>
+                    <li><a href="">Powered by Dr. Mutanda DB</a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/navigation.js"></script>
+    <script src="js/search.js"></script>
+    <script src="js/soumission.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // File upload preview functionality
+            const fileInputs = document.querySelectorAll('input[type="file"]');
+            
+            fileInputs.forEach(input => {
+                input.addEventListener('change', function() {
+                    const fileUploadContainer = this.parentElement;
+                    const fileUploadText = fileUploadContainer.querySelector('.file-upload-text');
+                    
+                    if (this.files.length > 0) {
+                        if (this.multiple && this.files.length > 1) {
+                            fileUploadText.textContent = `${this.files.length} fichiers sélectionnés`;
+                        } else {
+                            fileUploadText.textContent = this.files[0].name;
+                        }
+                        
+                        fileUploadContainer.style.borderColor = 'var(--success)';
+                    } else {
+                        fileUploadText.textContent = 'Cliquez pour sélectionner ou glissez-déposez votre fichier';
+                        fileUploadContainer.style.borderColor = 'var(--gray-300)';
+                    }
+                });
+            });
+            
+            // Drag and drop functionality for file uploads
+            const fileContainers = document.querySelectorAll('.file-upload-container');
+            
+            fileContainers.forEach(container => {
+                container.addEventListener('dragover', function(e) {
+                    e.preventDefault();
+                    this.style.borderColor = 'var(--primary)';
+                    this.style.backgroundColor = 'var(--primary-light)';
+                });
+                
+                container.addEventListener('dragleave', function() {
+                    this.style.borderColor = 'var(--gray-300)';
+                    this.style.backgroundColor = 'var(--white)';
+                });
+                
+                container.addEventListener('drop', function(e) {
+                    e.preventDefault();
+                    this.style.borderColor = 'var(--success)';
+                    this.style.backgroundColor = 'var(--white)';
+                    
+                    const fileInput = this.querySelector('input[type="file"]');
+                    const fileUploadText = this.querySelector('.file-upload-text');
+                    const dt = e.dataTransfer;
+                    
+                    if (fileInput && dt.files.length > 0) {
+                        fileInput.files = dt.files;
+                        
+                        if (fileInput.multiple && dt.files.length > 1) {
+                            fileUploadText.textContent = `${dt.files.length} fichiers sélectionnés`;
+                        } else {
+                            fileUploadText.textContent = dt.files[0].name;
+                        }
+                    }
+                });
+            });
+        });
+    </script>
+    <script>
+        // login.js
+document.getElementById("login-form").addEventListener("submit", function(e) {
+    e.preventDefault();
+    localStorage.setItem("connected", "true");
+    window.location.href = "soumission.html";
+});
+
+    </script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            if (localStorage.getItem("connected") === "true") {
+                document.querySelector(".submission-form").style.display = "block";
+                document.querySelector(".login-required-notice").style.display = "none";
+            } else {
+                document.querySelector(".submission-form").style.display = "none";
+                document.querySelector(".login-required-notice").style.display = "block";
+            }
+        });
+    </script>
+    
+</body>
+</html>
